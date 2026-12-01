@@ -1,0 +1,1849 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Milli Saraylar">
+<title>Milli Saraylar - Mekanik Ekipman Takip</title>
+<style>
+:root{
+  --primary:#1f3a5f;
+  --primary-acik:#2c4f7c;
+  --accent:#0ea5e9;
+  --yazi:#1f2937;
+  --soluk:#6b7280;
+  --kirmizi:#dc2626;
+  --sinir:#dbe3ec;
+  --logo-opacity:0.14;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{background:#376678}
+body{
+  margin:0;
+  font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;
+  font-size:16px;
+  color:var(--yazi);
+  background:#376678;
+  min-height:100vh;
+}
+
+/* Arka plan katmanları */
+.zeminArka{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-color:#4b7f92;
+  background-image:radial-gradient(circle at 20% 20%,#76a9bc 0%,#56899c 45%,#376678 100%);
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+.zeminLogo{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center 55%;
+  background-size:min(55vmin,480px) auto;
+  opacity:var(--logo-opacity);
+  filter:grayscale(100%);
+}
+
+/* ===== Açılış ekranı ===== */
+#splash{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle at 30% 20%,#33598a 0%,#1f3a5f 45%,#0d1f35 100%);
+  color:#fff;
+  overflow:hidden;
+  transition:opacity .6s ease;
+}
+#splash.kapan{opacity:0;pointer-events:none}
+.splashIcerik{text-align:center;padding:24px;position:relative;z-index:1}
+.logoSaha{position:relative;width:200px;height:200px;margin:0 auto}
+.halka{
+  position:absolute;
+  inset:-18px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.35);
+  animation:nabiz 2.2s ease-out infinite;
+}
+.logoKart{
+  position:relative;
+  width:200px;
+  height:200px;
+  border-radius:28px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.4);
+  overflow:hidden;
+  animation:logoGiris .9s ease both;
+}
+.logoKart img{width:80%;height:80%;object-fit:contain}
+.logoYedek{
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:var(--primary);
+  text-align:center;
+  line-height:1.3;
+}
+.splashAlt{
+  margin-top:26px;
+  font-size:17px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  opacity:.85;
+  animation:fadeIn .9s ease .3s both;
+}
+.yuklemeBaslik{font-size:30px;font-weight:700;letter-spacing:.2em}
+.yuklemeAlt{font-size:15px;opacity:.8;margin-top:4px;letter-spacing:.08em}
+.yuklemeMetin{margin:34px 0 14px;font-size:17px}
+.nokta{opacity:.2;animation:noktaYan 1.2s infinite}
+.nokta:nth-of-type(2){animation-delay:.2s}
+.nokta:nth-of-type(3){animation-delay:.4s}
+.barDis{
+  width:min(340px,80vw);
+  height:8px;
+  margin:0 auto;
+  background:rgba(255,255,255,.16);
+  border-radius:99px;
+  overflow:hidden;
+}
+.barDolu{
+  height:100%;
+  width:0;
+  border-radius:99px;
+  background:linear-gradient(90deg,#38bdf8,#7dd3fc,#e0f2fe);
+  box-shadow:0 0 14px rgba(56,189,248,.75);
+}
+.yuzde{margin-top:10px;font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+.fadeIn{animation:fadeIn .6s ease both}
+
+@keyframes logoGiris{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes nabiz{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+@keyframes noktaYan{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== Giriş ekranı ===== */
+#giris{
+  position:fixed;
+  inset:0;
+  z-index:90;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  background:radial-gradient(circle at 30% 20%,#33598a 0%,#1f3a5f 45%,#0d1f35 100%);
+}
+.girisKutu{
+  background:#fff;
+  border-radius:18px;
+  padding:28px 24px 22px;
+  width:100%;
+  max-width:380px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+.girisBaslik{text-align:center;margin-bottom:10px}
+.girisBaslik b{display:block;font-size:20px;letter-spacing:.12em;color:var(--primary)}
+.girisBaslik span{font-size:14px;color:var(--soluk)}
+.girisKutu .alan{margin-top:12px}
+.girisKutu .btn{width:100%;margin-top:18px;padding:12px}
+.girisMesaj{min-height:20px;margin-top:12px;font-size:14px;color:var(--kirmizi);text-align:center}
+
+/* ===== Ana uygulama ===== */
+#uygulama{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:12px 18px;
+  color:#fff;
+  background:linear-gradient(90deg,#15304f 0%,#1f3a5f 55%,#2b5282 100%);
+  box-shadow:0 2px 12px rgba(15,35,60,.28);
+}
+.menuBtn{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  font-size:22px;
+  line-height:1;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.menuBtn:hover{background:rgba(255,255,255,.2)}
+.markaBaslik{display:flex;flex-direction:column;line-height:1.2}
+.markaUst{font-weight:700;letter-spacing:.12em;font-size:17px}
+.markaAlt{font-size:13px;opacity:.8}
+.topbarSag{margin-left:auto;font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
+
+main{width:100%;max-width:1100px;margin:0 auto;padding:22px 16px 30px;flex:1}
+.sayfaBaslik{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:6px 0 16px;
+}
+h1{font-size:24px;margin:0;color:#fff;text-shadow:0 1px 8px rgba(15,35,60,.45)}
+h2{margin:0 0 6px;color:var(--primary);font-size:20px}
+h3{margin:14px 0 8px;font-size:16px;color:var(--primary)}
+.geriBtn{
+  background:none;
+  border:none;
+  color:#fff;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  padding:6px 0;
+  margin-bottom:4px;
+  text-shadow:0 1px 6px rgba(15,35,60,.45);
+}
+.geriBtn:hover{text-decoration:underline}
+.soluk{color:var(--soluk)}
+.kucuk{font-size:13px}
+.ozetSerit{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.ozetKutu{
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--sinir);
+  border-radius:14px;
+  padding:14px 16px;
+  box-shadow:0 2px 6px rgba(15,35,60,.1);
+}
+.ozetKutu span{display:block;font-size:13px;color:var(--soluk)}
+.ozetKutu b{font-size:24px;color:var(--primary)}
+.ozetKutu.kirmizi b{color:var(--kirmizi)}
+.arama{width:100%;max-width:380px;margin-bottom:16px}
+input,select,textarea{
+  font:inherit;
+  color:var(--yazi);
+  padding:10px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  background:#fff;
+  width:100%;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(14,165,233,.18);
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.kart{
+  display:block;
+  width:100%;
+  background:rgba(255,255,255,.94);
+  border:1px solid var(--sinir);
+  border-left:4px solid var(--primary-acik);
+  border-radius:14px;
+  padding:16px;
+  box-shadow:0 2px 6px rgba(15,35,60,.1);
+  transition:transform .15s,box-shadow .15s;
+  text-align:left;
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+}
+.kart:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,35,60,.18)}
+.kart.arizali{border-left-color:var(--kirmizi);background:#fff7f7}
+.kartUst{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.harf{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--primary),var(--primary-acik));
+  color:#fff;
+  font-weight:700;
+  font-size:18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.kartBaslik{font-weight:700;font-size:17px;color:var(--yazi);margin-bottom:4px}
+.kartAlt{font-size:14px;color:var(--soluk)}
+.rozet{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  background:#e6eef8;
+  color:var(--primary);
+  white-space:nowrap;
+}
+.rozet.kirmizi{background:#fee2e2;color:var(--kirmizi)}
+.btn{
+  background:var(--primary);
+  color:#fff;
+  border:0;
+  border-radius:10px;
+  padding:10px 16px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.btn:hover{background:var(--primary-acik)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn.ikincil{background:#fff;color:var(--primary);border:1px solid var(--sinir)}
+.btn.ikincil:hover{background:#f3f7fb}
+.btnTehlike{
+  background:#fff;
+  color:var(--kirmizi);
+  border:1px solid #fecaca;
+  border-radius:10px;
+  padding:10px 16px;
+  font:inherit;
+  font-weight:600;
+  cursor:pointer;
+}
+.btnTehlike:hover{background:#fef2f2}
+.aksiyonlar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.aksiyonlar.sag{justify-content:flex-end}
+.kucukBtn{
+  background:#fff;
+  color:var(--kirmizi);
+  border:1px solid #fecaca;
+  border-radius:8px;
+  padding:4px 10px;
+  font:inherit;
+  font-size:13px;
+  cursor:pointer;
+}
+.cihazUst{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cihazTur{font-weight:700;font-size:16px;color:var(--yazi)}
+.cihazDetay{font-size:14px;color:var(--soluk);margin-top:6px;min-height:20px}
+.adetSatir{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px dashed var(--sinir);
+}
+.adetBtn{
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  border:1px solid var(--sinir);
+  background:#fff;
+  color:var(--primary);
+  font-size:22px;
+  cursor:pointer;
+  line-height:1;
+}
+.adetBtn:hover{background:#f3f7fb}
+.adetSayi{text-align:center}
+.adetSayi b{display:block;font-size:26px;color:var(--primary);line-height:1.1}
+.adetSayi small{font-size:12px;color:var(--soluk)}
+.bos{
+  grid-column:1/-1;
+  text-align:center;
+  color:var(--soluk);
+  padding:32px 10px;
+  background:rgba(255,255,255,.9);
+  border:1px dashed #cbd5e1;
+  border-radius:14px;
+}
+.sayac{font-size:14px;color:#fff;margin-bottom:12px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
+footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
+
+/* ===== Pencereler ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(15,25,40,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modalKutu{
+  background:#fff;
+  border-radius:16px;
+  padding:22px;
+  width:100%;
+  max-width:540px;
+  max-height:90vh;
+  overflow:auto;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.alanlar{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.alan{display:flex;flex-direction:column;gap:5px}
+.alan.tam{grid-column:1/-1}
+.alan label{font-size:14px;font-weight:600;color:var(--primary)}
+.yerEtiket{
+  display:inline-block;
+  background:#eef4fb;
+  color:var(--primary-acik);
+  padding:5px 10px;
+  border-radius:8px;
+  font-size:14px;
+  margin-top:4px;
+}
+.bilgiTablo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.bilgiTablo div{background:#f5f8fc;border-radius:10px;padding:10px 12px}
+.bilgiTablo span{display:block;font-size:12px;color:var(--soluk)}
+.bilgiTablo b{font-size:16px;color:var(--yazi);word-break:break-word}
+.kirmiziYazi{color:var(--kirmizi) !important}
+.bakimListe{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bakimSatir{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  background:#f5f8fc;
+  border-radius:10px;
+  padding:9px 12px;
+  font-size:15px;
+}
+.bakimForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bakimForm .btn{grid-column:1/-1}
+
+/* ===== Menü (sol çekmece) ===== */
+#drawerBg{position:fixed;inset:0;z-index:40;background:rgba(15,25,40,.35)}
+#drawer{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  z-index:45;
+  width:min(380px,90vw);
+  background:#fff;
+  box-shadow:4px 0 24px rgba(0,0,0,.2);
+  transform:translateX(-105%);
+  transition:transform .25s ease;
+  overflow:auto;
+  padding-bottom:20px;
+}
+#drawer.acik{transform:none}
+.drawerUst{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 18px;
+  background:var(--primary);
+  color:#fff;
+  font-size:18px;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+.kapatBtn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer}
+.menuBolum{padding:16px 18px;border-bottom:1px solid var(--sinir)}
+.menuBolum p{margin:6px 0 10px;font-size:14px;color:var(--soluk)}
+.menuBolum textarea{min-height:130px;font-family:Consolas,monospace;font-size:13px}
+.menuBolum .btn{margin-top:8px}
+.satirForm{display:flex;gap:8px}
+.satirForm input{flex:1}
+#turListe{max-height:240px;overflow:auto;margin:10px 0}
+.turSatir{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 10px;
+  border-bottom:1px solid #eef2f6;
+  font-size:15px;
+}
+.gorselSatir{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:10px;
+  padding:10px;
+  background:#f5f8fc;
+  border-radius:10px;
+}
+.gorselOnizleme{
+  width:48px;
+  height:48px;
+  border-radius:8px;
+  background:#e2e8f0;
+  border:1px solid var(--sinir);
+  object-fit:cover;
+  flex-shrink:0;
+}
+.gorselBilgi{flex:1;min-width:0}
+.gorselBilgi b{display:block;font-size:14px;color:var(--primary)}
+.gorselBilgi span{font-size:12px;color:var(--soluk)}
+.gorselBtnler{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.gorselBtnler .btn,.gorselBtnler .btnTehlike{padding:6px 10px;font-size:13px;margin-top:0}
+.mesaj{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5}
+.mesaj.hata{background:#fef2f2;color:#991b1b}
+.mesaj.ok{background:#f0fdf4;color:#166534}
+.gizli{display:none}
+
+/* ===== Bildirim ===== */
+#toast{
+  position:fixed;
+  left:50%;
+  bottom:22px;
+  transform:translateX(-50%);
+  z-index:200;
+  background:#1f2937;
+  color:#fff;
+  padding:12px 18px;
+  border-radius:12px;
+  font-size:14px;
+  max-width:90vw;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.3);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s;
+}
+#toast.goster{opacity:1}
+
+@media (max-width:600px){
+  .ozetSerit{gap:8px}
+  .ozetKutu b{font-size:20px}
+  .alanlar{grid-template-columns:1fr}
+  .bilgiTablo{grid-template-columns:1fr 1fr}
+  .bakimForm{grid-template-columns:1fr}
+  .topbarSag{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="zeminArka" class="zeminArka"></div>
+<div id="zeminLogo" class="zeminLogo"></div>
+
+<!-- Açılış ekranı -->
+<div id="splash">
+  <div class="splashIcerik">
+    <div id="logoAsama" class="fadeIn">
+      <div class="logoSaha">
+        <div class="halka"></div>
+        <div class="logoKart">
+          <img id="splashLogo" alt="Milli Saraylar" hidden>
+          <div id="logoYedek" class="logoYedek" hidden>MİLLİ<br>SARAYLAR</div>
+        </div>
+      </div>
+      <div class="splashAlt">Mekanik Ekipman Takip</div>
+    </div>
+    <div id="yukleme" class="fadeIn" hidden>
+      <div class="yuklemeBaslik">MİLLİ SARAYLAR</div>
+      <div class="yuklemeAlt">Mekanik Ekipman Takip</div>
+      <div class="yuklemeMetin">Mahaller yükleniyor<span class="nokta">.</span><span class="nokta">.</span><span class="nokta">.</span></div>
+      <div class="barDis"><div id="barDolu" class="barDolu"></div></div>
+      <div id="yuzde" class="yuzde">0%</div>
+    </div>
+  </div>
+</div>
+
+<!-- Giriş ekranı -->
+<div id="giris" hidden>
+  <form class="girisKutu" onsubmit="girisYap(); return false;">
+    <div class="girisBaslik">
+      <b>MİLLİ SARAYLAR</b>
+      <span>Mekanik Ekipman Takip</span>
+    </div>
+    <div class="alan">
+      <label for="gEmail">E-posta</label>
+      <input id="gEmail" type="email" autocomplete="username">
+    </div>
+    <div class="alan">
+      <label for="gSifre">Şifre</label>
+      <input id="gSifre" type="password" autocomplete="current-password">
+    </div>
+    <button id="gBtn" class="btn" type="submit">Giriş Yap</button>
+    <div id="gMesaj" class="girisMesaj"></div>
+  </form>
+</div>
+
+<div id="uygulama">
+  <header class="topbar">
+    <button class="menuBtn" onclick="menuAc()" aria-label="Menü">&#8942;</button>
+    <div class="markaBaslik">
+      <div class="markaUst">MİLLİ SARAYLAR</div>
+      <div class="markaAlt">Mekanik Ekipman Takip</div>
+    </div>
+    <div id="topbarSag" class="topbarSag"></div>
+  </header>
+
+  <main>
+    <!-- 1. Seviye: Mahaller -->
+    <section id="viewMahaller">
+      <div class="sayfaBaslik"><h1>Mahaller</h1></div>
+      <div id="ozetSerit" class="ozetSerit"></div>
+      <input id="mahalArama" class="arama" placeholder="Mahal ara..." oninput="renderAktif()">
+      <div id="mahalGrid" class="grid"></div>
+    </section>
+
+    <!-- 2. Seviye: Bölümler -->
+    <section id="viewMahal" hidden>
+      <button class="geriBtn" onclick="mahallereDon()">← Mahallere dön</button>
+      <div class="sayfaBaslik">
+        <h1 id="mahalBaslik"></h1>
+        <div class="aksiyonlar"><button class="btn" onclick="bolumEkle()">+ Bölüm Ekle</button></div>
+      </div>
+      <div id="bolumGrid" class="grid"></div>
+    </section>
+
+    <!-- 3. Seviye: Cihazlar -->
+    <section id="viewBolum" hidden>
+      <button class="geriBtn" onclick="bolumGeri()">← Bölümlere dön</button>
+      <div class="sayfaBaslik">
+        <h1 id="bolumBaslik"></h1>
+        <div class="aksiyonlar">
+          <button class="btn" onclick="cihazFormAc()">+ Cihaz Ekle</button>
+          <button class="btnTehlike" onclick="bolumSil()">Bölümü Sil</button>
+        </div>
+      </div>
+      <input id="ekArama" class="arama" placeholder="Cihaz türü, marka, model ara..." oninput="renderAktif()">
+      <div id="sayac" class="sayac"></div>
+      <div id="ekGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>Milli Saraylar · Mekanik Ekipman Takip</footer>
+</div>
+
+<!-- Sol menü -->
+<div id="drawerBg" hidden onclick="menuKapat()"></div>
+<aside id="drawer" aria-label="Menü">
+  <div class="drawerUst">
+    <strong>Menü</strong>
+    <button class="kapatBtn" onclick="menuKapat()">×</button>
+  </div>
+
+  <div class="menuBolum">
+    <h3>Hesap</h3>
+    <p id="hesapEposta"></p>
+    <button class="btnTehlike" onclick="cikisYap()">Çıkış Yap</button>
+  </div>
+
+  <div class="menuBolum">
+    <h3>Logo ve Arka Plan</h3>
+    <p>Seçtiğiniz resimler bulutta saklanır ve tüm kullanıcılarda görünür.</p>
+
+    <div class="gorselSatir">
+      <img id="logoOnizleme" class="gorselOnizleme" alt="" hidden>
+      <div class="gorselBilgi">
+        <b>Logo</b>
+        <span id="logoDurum">Seçilmedi</span>
+        <div class="gorselBtnler">
+          <button class="btn" onclick="document.getElementById('logoDosya').click()">Logo Seç</button>
+          <button id="logoKaldirBtn" class="btnTehlike" onclick="gorselKaldir('logo')" hidden>Kaldır</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="logoDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'logo')">
+
+    <div class="gorselSatir">
+      <img id="arkaOnizleme" class="gorselOnizleme" alt="" hidden>
+      <div class="gorselBilgi">
+        <b>Arka Plan</b>
+        <span id="arkaDurum">Varsayılan renk</span>
+        <div class="gorselBtnler">
+          <button class="btn" onclick="document.getElementById('arkaDosya').click()">Arka Plan Seç</button>
+          <button id="arkaKaldirBtn" class="btnTehlike" onclick="gorselKaldir('arka')" hidden>Kaldır</button>
+        </div>
+      </div>
+    </div>
+    <input type="file" id="arkaDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'arka')">
+  </div>
+
+  <div class="menuBolum">
+    <h3>Excel'den Toplu Aktar</h3>
+    <p>Excel'de satırları seçip kopyalayın ve aşağıya yapıştırın. Sütun sırası:<br>
+    <b>Mahal; Bölüm; Cihaz Türü; Adet; Arızalı Adet; Kapasite; Marka; Model; Notlar</b></p>
+    <textarea id="yapistirAlan" placeholder="Satırları buraya yapıştırın"></textarea>
+    <button class="btn" onclick="importYapistir()">Aktar</button>
+    <div id="yapistirMesaj"></div>
+  </div>
+
+  <div class="menuBolum">
+    <h3>Cihaz Türleri</h3>
+    <div class="satirForm">
+      <input id="yeniTur" placeholder="Yeni tür adı">
+      <button class="btn" onclick="turEkle()">Ekle</button>
+    </div>
+    <div id="turListe"></div>
+    <button class="btn ikincil" onclick="varsayilanTurleriYukle()">Varsayılan listeyi geri yükle</button>
+  </div>
+
+  <div class="menuBolum">
+    <h3>Yedek</h3>
+    <p>Yedek Al, tüm kayıtların bilgisayarınıza dosya olarak kaydedilmesini sağlar. Yedek Yükle, buluttaki tüm kayıtları bu dosyadaki kayıtlarla değiştirir.</p>
+    <button class="btn" onclick="yedekAl()">Yedek Al</button>
+    <button class="btn ikincil" onclick="document.getElementById('yedekDosya').click()">Yedek Yükle</button>
+    <input type="file" id="yedekDosya" class="gizli" accept=".json,application/json" onchange="yedekYukle(this)">
+  </div>
+</aside>
+
+<!-- Cihaz detay penceresi -->
+<div id="detayModal" class="modal" hidden>
+  <div class="modalKutu">
+    <div id="detayIcerik"></div>
+  </div>
+</div>
+
+<!-- Cihaz ekle / düzenle penceresi -->
+<div id="formModal" class="modal" hidden>
+  <div class="modalKutu">
+    <h2 id="formBaslik"></h2>
+    <span id="formYer" class="yerEtiket"></span>
+    <div class="alanlar">
+      <div class="alan tam">
+        <label for="c_tur">Cihaz türü</label>
+        <select id="c_tur"></select>
+      </div>
+      <div class="alan">
+        <label for="c_adet">Adet</label>
+        <input id="c_adet" type="number" min="0" value="1">
+      </div>
+      <div class="alan">
+        <label for="c_ariza">Arızalı adet</label>
+        <input id="c_ariza" type="number" min="0" value="0">
+      </div>
+      <div class="alan">
+        <label for="c_kapasite">Kapasite</label>
+        <input id="c_kapasite" placeholder="Örn: 150 kW">
+      </div>
+      <div class="alan">
+        <label for="c_marka">Marka</label>
+        <input id="c_marka">
+      </div>
+      <div class="alan">
+        <label for="c_model">Model</label>
+        <input id="c_model">
+      </div>
+      <div class="alan tam">
+        <label for="c_notlar">Notlar</label>
+        <textarea id="c_notlar" rows="2"></textarea>
+      </div>
+    </div>
+    <div class="aksiyonlar sag" style="margin-top:18px">
+      <button class="btn ikincil" onclick="formKapat()">İptal</button>
+      <button class="btn" onclick="cihazKaydet()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ===================== SABİTLER ===================== */
+const LOGO_SURE = 2000;
+const YUKLEME_SURE = 3000;
+const GORSEL_CACHE = "mekanik_gorsel_cache";
+const BELIRSIZ = "Bölüm belirtilmemiş";
+
+const MAHALLER = [
+  "Dolmabahçe Sarayı", "Topkapı Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı",
+  "Yıldız Şale Köşkü", "Maslak Kasırları", "Beykoz Mecidiye Kasrı", "Küçüksu Kasrı",
+  "Ihlamur Kasırları", "Aynalıkavak Kasrı", "Saray Koleksiyonları Müzesi",
+  "Beykoz Billur ve Cam Müzesi", "Dolmabahçe Resim Müzesi", "Çamlıca İslam Medeniyetleri Müzesi",
+  "Ankara Palas", "Çankaya Atatürk Müzesi Köşkü", "Edirne Sarayı",
+  "Celal Bayar Müze ve Kütüphanesi", "Yıldız Çini ve Porselen Fabrikası",
+  "Yıldız Hamidiye Silahanesi", "Hereke İpekli Dokuma ve Halı Fabrikası",
+  "Kayseri Abdullah Gül Müzesi", "Edirne Böcek Mektebi", "Edirne Mahmudiye Kışlası",
+  "Vahdettin Köşkü", "Tarihi Kasımpaşa Divanhane Binası", "Tunuslu Hayrettin Paşa Konağı"
+];
+
+const VARSAYILAN_TURLER = [
+  "Üflemeli kazan", "Brülör", "Duvar Tipi Kazan", "Boyler", "Elektrikli Yangın Pompası",
+  "Dizel Yangın Pompası", "Jokey Yangın Pompası", "Paket Hidroforlar", "Islak Hacim",
+  "Chiller", "Soğutma Kulesi", "Temiz Su Arıtma", "Fancoil", "Mini Klima", "Klima Santrali",
+  "Roof Top", "Isı Geri kazanım cihazı", "Hassas Klima", "Havuz", "Watermist",
+  "Davlumbaz Söndürme", "Pre-action Vana"
+];
+
+const VARSAYILAN_BOLUMLER = {
+  "Dolmabahçe Sarayı": [
+    "Askeri Kazan Dairesi", "İtfaiye Kazan Dairesi", "İdari Bina Kazan Dairesi",
+    "Baltacılar Kazan Dairesi", "Bahçe Sulama Hidrofor"
+  ]
+};
+
+/* ===================== YARDIMCILAR ===================== */
+const $ = id => document.getElementById(id);
+const clone = x => JSON.parse(JSON.stringify(x));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const kucuk = s => String(s ?? "").trim().toLocaleLowerCase("tr");
+const metin = s => String(s ?? "").replace(/\s+/g, " ").trim();
+const anahtar = (...p) => p.map(kucuk).join("|");
+const bugun = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+const tarihGoster = t => /^\d{4}-\d{2}-\d{2}$/.test(t || "") ? t.split("-").reverse().join(".") : (t || "");
+const bosMesaj = t => `<div class="bos">${esc(t)}</div>`;
+const toplamAdet = list => list.reduce((s, g) => s + (g.adet || 0), 0);
+const toplamAriza = list => list.reduce((s, g) => s + (g.ariza || 0), 0);
+
+/* ===================== DURUM ===================== */
+let state = { gruplar: [], bolumler: {}, turler: [] };
+let gorsel = { logo: "", arka: "" };
+let partiBolumler = {};
+let gorunum = "mahaller";
+let aktifMahal = null;
+let aktifBolum = null;
+let duzenlenenId = null;
+let formLokasyon = null;
+let formBolum = null;
+let detayAcikId = null;
+
+let fbHazirMi = false;
+let authHazir = false;
+let kullaniciVar = false;
+let veriDurum = { gruplar: false, genel: false };
+let dinleyiciler = [];
+let yuklemeBitti = false;
+let splashKapandi = false;
+
+/* ===================== BİLDİRİM / YAZMA KONTROLÜ ===================== */
+function uyariGoster(mesaj){
+  const t = $("toast");
+  t.textContent = mesaj;
+  t.classList.add("goster");
+  clearTimeout(uyariGoster.zamanlayici);
+  uyariGoster.zamanlayici = setTimeout(() => t.classList.remove("goster"), 5000);
+}
+
+function yazmayaHazir(){
+  if(!kullaniciVar){ uyariGoster("Önce giriş yapın."); return false; }
+  if(!veriDurum.gruplar || !veriDurum.genel){
+    uyariGoster("Veriler henüz yükleniyor, birkaç saniye sonra tekrar deneyin.");
+    return false;
+  }
+  return true;
+}
+
+// Bölüm ve cihaz türü listesini buluta yazar
+function genelKaydet(){
+  FB.belgeYaz(["ayarlar", "genel"], { bolumler: state.bolumler, turler: state.turler });
+}
+
+// Kayıtlardaki cihaz türlerini listeye ekler (yalnızca ekranda)
+function turleriSenkron(){
+  state.gruplar.forEach(g => turBul(g.tur));
+}
+
+/* ===================== VERİ DİNLEME (BULUT) ===================== */
+function veriDinleriBaslat(){
+  veriDinleriDurdur();
+  veriDurum = { gruplar: false, genel: false };
+
+  dinleyiciler.push(FB.koleksiyonIzle("gruplar", liste => {
+    state.gruplar = liste;
+    veriDurum.gruplar = true;
+    turleriSenkron();
+    if(detayAcikId && !$("detayModal").hidden) detayGoster(detayAcikId);
+    renderAktif();
+    splashKontrol();
+  }));
+
+  dinleyiciler.push(FB.belgeIzle(["ayarlar", "genel"], d => {
+    if(!d){
+      // İlk kurulum: varsayılan bölüm ve tür listesini yaz
+      FB.belgeYaz(["ayarlar", "genel"], {
+        bolumler: clone(VARSAYILAN_BOLUMLER),
+        turler: clone(VARSAYILAN_TURLER)
+      });
+      return;
+    }
+    state.bolumler = (d.bolumler && typeof d.bolumler === "object") ? d.bolumler : {};
+    state.turler = (Array.isArray(d.turler) && d.turler.length) ? d.turler.slice() : clone(VARSAYILAN_TURLER);
+    veriDurum.genel = true;
+    turleriSenkron();
+    renderAktif();
+    splashKontrol();
+  }));
+
+  dinleyiciler.push(FB.belgeIzle(["ayarlar", "logo"], d => {
+    gorsel.logo = d && d.data ? d.data : "";
+    gorselCacheYaz();
+    gorselleriUygula();
+  }));
+
+  dinleyiciler.push(FB.belgeIzle(["ayarlar", "arka"], d => {
+    gorsel.arka = d && d.data ? d.data : "";
+    gorselCacheYaz();
+    gorselleriUygula();
+  }));
+}
+
+function veriDinleriDurdur(){
+  dinleyiciler.forEach(f => { try { f(); } catch(e){} });
+  dinleyiciler = [];
+}
+
+/* ===================== OTURUM ===================== */
+function oturumIzle(){
+  FB.authIzle(user => {
+    authHazir = true;
+    if(user){
+      kullaniciVar = true;
+      $("hesapEposta").textContent = "Giriş yapan: " + (user.email || "");
+      $("topbarSag").textContent = user.email || "";
+      girisGizle();
+      veriDinleriBaslat();
+    } else {
+      kullaniciVar = false;
+      veriDinleriDurdur();
+      veriDurum = { gruplar: false, genel: false };
+      state = { gruplar: [], bolumler: {}, turler: [] };
+      $("topbarSag").textContent = "";
+      girisGoster();
+      renderAktif();
+    }
+    splashKontrol();
+  });
+}
+
+function girisGoster(){
+  $("giris").hidden = false;
+}
+function girisGizle(){
+  $("giris").hidden = true;
+  $("gMesaj").textContent = "";
+}
+function girisMesaj(t){
+  $("gMesaj").textContent = t;
+}
+
+function girisHataMetni(kod){
+  const m = {
+    "auth/invalid-email": "E-posta adresi geçersiz.",
+    "auth/missing-password": "Şifre girin.",
+    "auth/invalid-credential": "E-posta veya şifre hatalı.",
+    "auth/wrong-password": "E-posta veya şifre hatalı.",
+    "auth/user-not-found": "E-posta veya şifre hatalı.",
+    "auth/user-disabled": "Bu hesap devre dışı bırakılmış.",
+    "auth/too-many-requests": "Çok fazla deneme yapıldı. Biraz bekleyip tekrar deneyin.",
+    "auth/network-request-failed": "İnternet bağlantısı kurulamadı.",
+    "auth/unauthorized-domain": "Bu adres Firebase'de yetkili değil. Yöneticiye haber verin."
+  };
+  return m[kod] || "Giriş yapılamadı. Bilgileri kontrol edin.";
+}
+
+async function girisYap(){
+  if(!fbHazirMi){
+    girisMesaj("Sistem yüklenemedi. İnternet bağlantınızı kontrol edin.");
+    return;
+  }
+  const eposta = $("gEmail").value.trim();
+  const sifre = $("gSifre").value;
+  if(!eposta || !sifre){
+    girisMesaj("E-posta ve şifre girin.");
+    return;
+  }
+  $("gBtn").disabled = true;
+  girisMesaj("Giriş yapılıyor...");
+  try {
+    await FB.girisYap(eposta, sifre);
+    $("gSifre").value = "";
+    girisMesaj("");
+  } catch(e){
+    girisMesaj(girisHataMetni(e.code));
+  } finally {
+    $("gBtn").disabled = false;
+  }
+}
+
+async function cikisYap(){
+  if(!confirm("Çıkış yapmak istediğinize emin misiniz?")) return;
+  menuKapat();
+  try { await FB.cikisYap(); } catch(e){ uyariGoster("Çıkış yapılamadı."); }
+}
+
+/* ===================== GÖRSELLER (LOGO / ARKA PLAN) ===================== */
+function gorselCacheOku(){
+  try {
+    const d = JSON.parse(localStorage.getItem(GORSEL_CACHE) || "null");
+    if(d && typeof d === "object"){
+      gorsel.logo = typeof d.logo === "string" ? d.logo : "";
+      gorsel.arka = typeof d.arka === "string" ? d.arka : "";
+    }
+  } catch(e){}
+}
+
+function gorselCacheYaz(){
+  try { localStorage.setItem(GORSEL_CACHE, JSON.stringify(gorsel)); } catch(e){}
+}
+
+function gorselleriUygula(){
+  $("zeminArka").style.backgroundImage = gorsel.arka
+    ? `linear-gradient(rgba(15,35,60,.18),rgba(15,35,60,.26)), url("${gorsel.arka}")`
+    : "";
+  $("zeminLogo").style.backgroundImage = gorsel.logo ? `url("${gorsel.logo}")` : "";
+
+  if(gorsel.logo){
+    $("splashLogo").src = gorsel.logo;
+    $("splashLogo").hidden = false;
+    $("logoYedek").hidden = true;
+    $("logoOnizleme").src = gorsel.logo;
+    $("logoOnizleme").hidden = false;
+    $("logoDurum").textContent = "Yüklendi";
+    $("logoKaldirBtn").hidden = false;
+  } else {
+    $("splashLogo").removeAttribute("src");
+    $("splashLogo").hidden = true;
+    $("logoYedek").hidden = false;
+    $("logoOnizleme").removeAttribute("src");
+    $("logoOnizleme").hidden = true;
+    $("logoDurum").textContent = "Seçilmedi";
+    $("logoKaldirBtn").hidden = true;
+  }
+
+  if(gorsel.arka){
+    $("arkaOnizleme").src = gorsel.arka;
+    $("arkaOnizleme").hidden = false;
+    $("arkaDurum").textContent = "Yüklendi";
+    $("arkaKaldirBtn").hidden = false;
+  } else {
+    $("arkaOnizleme").removeAttribute("src");
+    $("arkaOnizleme").hidden = true;
+    $("arkaDurum").textContent = "Varsayılan renk";
+    $("arkaKaldirBtn").hidden = true;
+  }
+}
+
+function resimKucult(dosya, maxBoyut, tip, kalite, cb){
+  const okuyucu = new FileReader();
+  okuyucu.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if(w > maxBoyut || h > maxBoyut){
+        const oran = Math.min(maxBoyut / w, maxBoyut / h);
+        w = Math.round(w * oran);
+        h = Math.round(h * oran);
+      }
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      let sonuc;
+      try {
+        sonuc = tip === "image/png" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", kalite);
+      } catch(e){
+        sonuc = okuyucu.result;
+      }
+      cb(sonuc);
+    };
+    img.onerror = () => alert("Resim dosyası okunamadı.");
+    img.src = okuyucu.result;
+  };
+  okuyucu.onerror = () => alert("Dosya okunamadı.");
+  okuyucu.readAsDataURL(dosya);
+}
+
+function gorselSecildi(input, tur){
+  const dosya = input.files && input.files[0];
+  if(!dosya) return;
+  if(!yazmayaHazir()){ input.value = ""; return; }
+  const maxBoyut = tur === "logo" ? 300 : 1024;
+  const tip = tur === "logo" ? "image/png" : "image/jpeg";
+  resimKucult(dosya, maxBoyut, tip, 0.72, dataUrl => {
+    input.value = "";
+    if(dataUrl.length > 900000){
+      alert("Bu resim çok büyük. Daha küçük bir resim seçin.");
+      return;
+    }
+    gorsel[tur] = dataUrl;
+    gorselCacheYaz();
+    gorselleriUygula();
+    FB.belgeYaz(["ayarlar", tur], { data: dataUrl });
+  });
+}
+
+function gorselKaldir(tur){
+  if(!yazmayaHazir()) return;
+  gorsel[tur] = "";
+  gorselCacheYaz();
+  gorselleriUygula();
+  FB.belgeYaz(["ayarlar", tur], { data: "" });
+}
+
+/* ===================== AÇILIŞ EKRANI ===================== */
+function yuklemeBaslat(){
+  const basla = Date.now();
+  const sayac = setInterval(() => {
+    const oran = Math.min(1, (Date.now() - basla) / YUKLEME_SURE);
+    const yuz = Math.round(oran * 100);
+    $("barDolu").style.width = yuz + "%";
+    $("yuzde").textContent = yuz + "%";
+    if(oran >= 1){
+      clearInterval(sayac);
+      yuklemeBitti = true;
+      splashKontrol();
+    }
+  }, 40);
+}
+
+// Açılış ekranı; süre dolmuş, oturum bilgisi gelmiş ve (giriş varsa) veriler hazırsa kapanır
+function splashKontrol(){
+  if(splashKapandi || !yuklemeBitti || !authHazir) return;
+  if(kullaniciVar && !(veriDurum.gruplar && veriDurum.genel)) return;
+  splashKapandi = true;
+  $("splash").classList.add("kapan");
+  setTimeout(() => { $("splash").hidden = true; }, 650);
+}
+
+/* ===================== MAHAL / BÖLÜM SORGULARI ===================== */
+function ekstraMahaller(){
+  return [...new Set(state.gruplar.map(g => g.lokasyon))]
+    .filter(m => !MAHALLER.some(x => kucuk(x) === kucuk(m)));
+}
+function tumMahaller(){ return MAHALLER.concat(ekstraMahaller()); }
+function mahalGruplari(m){ return state.gruplar.filter(g => kucuk(g.lokasyon) === kucuk(m)); }
+function bolumGruplari(m, b){
+  return state.gruplar.filter(g => kucuk(g.lokasyon) === kucuk(m) && kucuk(g.bolum) === kucuk(b));
+}
+
+function bolumlerOf(m){
+  const liste = [];
+  const ekle = ad => { if(!liste.some(x => kucuk(x) === kucuk(ad))) liste.push(ad); };
+  (state.bolumler[m] || []).forEach(ekle);
+  mahalGruplari(m).forEach(g => ekle(g.bolum));
+  return liste;
+}
+
+function bolumAdiDuzelt(s){
+  const t = metin(s);
+  if(t && t === t.toLocaleUpperCase("tr") && t !== t.toLocaleLowerCase("tr")){
+    return t.toLocaleLowerCase("tr").replace(/(^|[\s\-.])(\S)/g, (m, a, b) => a + b.toLocaleUpperCase("tr"));
+  }
+  return t;
+}
+
+function bolumBul(mahal, ham){
+  const ad = metin(ham) || BELIRSIZ;
+  const mevcut = bolumlerOf(mahal).find(b => kucuk(b) === kucuk(ad));
+  if(mevcut) return mevcut;
+  const k = mahal + "|" + kucuk(ad);
+  if(partiBolumler[k]) return partiBolumler[k];
+  const yeni = bolumAdiDuzelt(ad);
+  partiBolumler[k] = yeni;
+  if(!state.bolumler[mahal]) state.bolumler[mahal] = [];
+  state.bolumler[mahal].push(yeni);
+  return yeni;
+}
+
+function turBul(ham){
+  const t = metin(ham);
+  const mevcut = state.turler.find(x => kucuk(x) === kucuk(t));
+  if(mevcut) return mevcut;
+  state.turler.push(t);
+  return t;
+}
+
+/* ===================== GÖRÜNÜM / MENÜ ===================== */
+function renderAktif(){
+  $("viewMahaller").hidden = gorunum !== "mahaller";
+  $("viewMahal").hidden = gorunum !== "mahal";
+  $("viewBolum").hidden = gorunum !== "bolum";
+  if(gorunum === "bolum") ekipmanlariListele();
+  else if(gorunum === "mahal") bolumleriListele();
+  else mahalleriListele();
+  turListeRender();
+}
+
+function goster(v){
+  gorunum = v;
+  renderAktif();
+  window.scrollTo(0, 0);
+}
+
+function menuAc(){
+  turListeRender();
+  $("drawer").classList.add("acik");
+  $("drawerBg").hidden = false;
+}
+function menuKapat(){
+  $("drawer").classList.remove("acik");
+  $("drawerBg").hidden = true;
+}
+
+function turListeRender(){
+  const html = state.turler.map(t => {
+    const kullanim = state.gruplar.filter(g => kucuk(g.tur) === kucuk(t)).length;
+    return `<div class="turSatir"><span>${esc(t)}${kullanim ? ` <span class="soluk kucuk">(${kullanim} kayıt)</span>` : ""}</span><button class="kucukBtn" data-t="${esc(t)}" onclick="turSil(this.dataset.t)">Sil</button></div>`;
+  }).join("");
+  $("turListe").innerHTML = html || '<div class="soluk">Tür yok.</div>';
+}
+
+function turEkle(){
+  if(!yazmayaHazir()) return;
+  const ad = metin($("yeniTur").value);
+  if(!ad) return;
+  if(state.turler.some(t => kucuk(t) === kucuk(ad))){ alert("Bu tür zaten listede."); return; }
+  state.turler.push(ad);
+  genelKaydet();
+  $("yeniTur").value = "";
+  turListeRender();
+}
+
+function turSil(ad){
+  if(!yazmayaHazir()) return;
+  if(state.gruplar.some(g => kucuk(g.tur) === kucuk(ad))){
+    alert("Bu tür kayıtlarda kullanılıyor, silinemez.");
+    return;
+  }
+  if(!confirm(`"${ad}" türü listeden silinsin mi?`)) return;
+  state.turler = state.turler.filter(t => kucuk(t) !== kucuk(ad));
+  genelKaydet();
+  turListeRender();
+}
+
+function varsayilanTurleriYukle(){
+  if(!yazmayaHazir()) return;
+  if(!confirm("Tür listesi varsayılana döndürülecek. Kayıtlarda kullanılan özel türler korunacak. Devam edilsin mi?")) return;
+  const yeni = clone(VARSAYILAN_TURLER);
+  state.gruplar.forEach(g => { if(!yeni.some(t => kucuk(t) === kucuk(g.tur))) yeni.push(g.tur); });
+  state.turler = yeni;
+  genelKaydet();
+  turListeRender();
+}
+
+/* ===================== 1. SEVİYE: MAHALLER ===================== */
+function mahalleriListele(){
+  const q = kucuk($("mahalArama").value);
+  const toplamCihaz = toplamAdet(state.gruplar);
+  const toplamAr = toplamAriza(state.gruplar);
+
+  $("ozetSerit").innerHTML = `
+    <div class="ozetKutu"><span>Mahal</span><b>${MAHALLER.length}</b></div>
+    <div class="ozetKutu"><span>Toplam cihaz adedi</span><b>${toplamCihaz}</b></div>
+    <div class="ozetKutu ${toplamAr ? "kirmizi" : ""}"><span>Arızalı</span><b>${toplamAr}</b></div>`;
+
+  const liste = tumMahaller().filter(m => !q || kucuk(m).includes(q));
+  $("mahalGrid").innerHTML = liste.length
+    ? liste.map(m => {
+        const gr = mahalGruplari(m);
+        const ar = toplamAriza(gr);
+        return `<button class="kart ${ar ? "arizali" : ""}" data-m="${esc(m)}" onclick="mahalAc(this.dataset.m)">
+          <div class="kartUst"><div class="harf">${esc(m.charAt(0))}</div>${ar ? `<span class="rozet kirmizi">${ar} arızalı</span>` : ""}</div>
+          <div class="kartBaslik">${esc(m)}</div>
+          <div class="kartAlt">${bolumlerOf(m).length} bölüm · ${toplamAdet(gr)} adet cihaz</div>
+        </button>`;
+      }).join("")
+    : bosMesaj("Aramanıza uyan mahal bulunamadı.");
+}
+
+function mahalAc(m){
+  aktifMahal = m;
+  aktifBolum = null;
+  goster("mahal");
+}
+
+function mahallereDon(){
+  aktifMahal = null;
+  goster("mahaller");
+}
+
+/* ===================== 2. SEVİYE: BÖLÜMLER ===================== */
+function bolumleriListele(){
+  $("mahalBaslik").textContent = aktifMahal;
+  const liste = bolumlerOf(aktifMahal);
+  $("bolumGrid").innerHTML = liste.length
+    ? liste.map(b => {
+        const gr = bolumGruplari(aktifMahal, b);
+        const ar = toplamAriza(gr);
+        return `<button class="kart ${ar ? "arizali" : ""}" data-b="${esc(b)}" onclick="bolumAc(this.dataset.b)">
+          <div class="kartUst"><div class="harf">${esc(b.charAt(0))}</div>${ar ? `<span class="rozet kirmizi">${ar} arızalı</span>` : ""}</div>
+          <div class="kartBaslik">${esc(b)}</div>
+          <div class="kartAlt">${gr.length} cihaz türü · ${toplamAdet(gr)} adet</div>
+        </button>`;
+      }).join("")
+    : bosMesaj("Bu mahalde henüz bölüm yok. '+ Bölüm Ekle' ile ekleyebilirsiniz.");
+}
+
+function bolumAc(b){
+  aktifBolum = b;
+  goster("bolum");
+}
+
+function bolumGeri(){
+  aktifBolum = null;
+  goster("mahal");
+}
+
+function bolumEkle(){
+  if(!yazmayaHazir()) return;
+  if(!aktifMahal) return;
+  const ad = bolumAdiDuzelt(prompt(`${aktifMahal} için yeni bölüm adı:`) || "");
+  if(!ad) return;
+  if(bolumlerOf(aktifMahal).some(b => kucuk(b) === kucuk(ad))){
+    alert("Bu bölüm zaten var.");
+    return;
+  }
+  if(!state.bolumler[aktifMahal]) state.bolumler[aktifMahal] = [];
+  state.bolumler[aktifMahal].push(ad);
+  genelKaydet();
+  renderAktif();
+}
+
+function bolumSil(){
+  if(!yazmayaHazir()) return;
+  const kayit = bolumGruplari(aktifMahal, aktifBolum).length;
+  if(kayit){
+    alert("Bu bölümde cihaz kayıtları var. Önce cihazları silin, sonra bölümü silebilirsiniz.");
+    return;
+  }
+  if(!confirm(`"${aktifBolum}" bölümü silinsin mi?`)) return;
+  state.bolumler[aktifMahal] = (state.bolumler[aktifMahal] || []).filter(b => kucuk(b) !== kucuk(aktifBolum));
+  genelKaydet();
+  aktifBolum = null;
+  goster("mahal");
+}
+
+/* ===================== 3. SEVİYE: CİHAZLAR ===================== */
+function ekipmanlariListele(){
+  $("bolumBaslik").textContent = aktifBolum;
+  const tum = bolumGruplari(aktifMahal, aktifBolum);
+  const q = kucuk($("ekArama").value);
+  const liste = tum.filter(g => !q || kucuk([g.tur, g.kapasite, g.marka, g.model, g.notlar].join(" ")).includes(q));
+  $("sayac").textContent = `${tum.length} cihaz türü · ${toplamAdet(tum)} adet · ${toplamAriza(tum)} arızalı`;
+  $("ekGrid").innerHTML = liste.length
+    ? liste.map(grupKart).join("")
+    : bosMesaj(tum.length ? "Aramanıza uyan cihaz yok." : "Bu bölümde henüz cihaz yok. '+ Cihaz Ekle' ile ekleyebilirsiniz.");
+}
+
+function grupKart(g){
+  const detay = [g.kapasite, g.marka, g.model].filter(Boolean).map(esc).join(" · ");
+  return `<div class="kart cihazKart ${g.ariza > 0 ? "arizali" : ""}" data-id="${g.id}" onclick="detayAc(this.dataset.id)">
+    <div class="cihazUst">
+      <div class="cihazTur">${esc(g.tur)}</div>
+      ${g.ariza > 0 ? `<span class="rozet kirmizi">${g.ariza} arızalı</span>` : ""}
+    </div>
+    <div class="cihazDetay">${detay || "<span>Detay girilmemiş</span>"}</div>
+    <div class="adetSatir">
+      <button class="adetBtn" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,-1)">−</button>
+      <div class="adetSayi"><b>${g.adet}</b><small>adet</small></div>
+      <button class="adetBtn" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,1)">+</button>
+    </div>
+  </div>`;
+}
+
+function adetDegistir(id, d){
+  if(!yazmayaHazir()) return;
+  const g = state.gruplar.find(x => x.id === id);
+  if(!g) return;
+  const adet = Math.max(0, g.adet + d);
+  FB.kayitYaz(id, { adet, ariza: Math.min(g.ariza, adet) });
+}
+
+/* ===================== CİHAZ FORMU ===================== */
+function cihazFormAc(id){
+  if(!yazmayaHazir()) return;
+  const g = id ? state.gruplar.find(x => x.id === id) : null;
+  duzenlenenId = g ? g.id : null;
+  formLokasyon = g ? g.lokasyon : aktifMahal;
+  formBolum = g ? g.bolum : aktifBolum;
+  if(!formLokasyon || !formBolum){
+    alert("Önce bir mahal ve bölüm seçin.");
+    return;
+  }
+  $("formBaslik").textContent = g ? "Cihazı Düzenle" : "Yeni Cihaz Ekle";
+  $("formYer").textContent = formLokasyon + " · " + formBolum;
+
+  const turler = state.turler.slice();
+  if(g && !turler.some(t => kucuk(t) === kucuk(g.tur))) turler.unshift(g.tur);
+  $("c_tur").innerHTML = turler.map(t =>
+    `<option value="${esc(t)}" ${g && kucuk(g.tur) === kucuk(t) ? "selected" : ""}>${esc(t)}</option>`
+  ).join("");
+
+  $("c_adet").value = g ? g.adet : 1;
+  $("c_ariza").value = g ? g.ariza : 0;
+  $("c_kapasite").value = g ? (g.kapasite || "") : "";
+  $("c_marka").value = g ? (g.marka || "") : "";
+  $("c_model").value = g ? (g.model || "") : "";
+  $("c_notlar").value = g ? (g.notlar || "") : "";
+  $("formModal").hidden = false;
+}
+
+function formKapat(){
+  $("formModal").hidden = true;
+  duzenlenenId = null;
+}
+
+function cihazKaydet(){
+  if(!yazmayaHazir()) return;
+  const tur = $("c_tur").value;
+  const adet = parseInt($("c_adet").value, 10);
+  let ariza = parseInt($("c_ariza").value || "0", 10);
+  if(!tur){ alert("Cihaz türü seçin."); return; }
+  if(isNaN(adet) || adet < 0){ alert("Adet 0 veya daha büyük bir sayı olmalı."); return; }
+  if(isNaN(ariza) || ariza < 0) ariza = 0;
+  if(ariza > adet){ alert("Arızalı adet, toplam adetten fazla olamaz."); return; }
+
+  const kayit = {
+    tur, adet, ariza,
+    kapasite: metin($("c_kapasite").value),
+    marka: metin($("c_marka").value),
+    model: metin($("c_model").value),
+    notlar: $("c_notlar").value.trim()
+  };
+
+  if(duzenlenenId){
+    FB.kayitYaz(duzenlenenId, kayit);
+  } else {
+    const k = anahtar(formLokasyon, formBolum, kayit.tur, kayit.kapasite, kayit.marka, kayit.model);
+    const mevcut = state.gruplar.find(g => anahtar(g.lokasyon, g.bolum, g.tur, g.kapasite, g.marka, g.model) === k);
+    if(mevcut){
+      if(!confirm("Aynı cihaz zaten kayıtlı. Adet ve arızalı sayısı güncellensin mi?")) return;
+      const guncel = { adet, ariza };
+      if(kayit.notlar) guncel.notlar = kayit.notlar;
+      FB.kayitYaz(mevcut.id, guncel);
+    } else {
+      FB.kayitYaz(uid(), Object.assign({ lokasyon: formLokasyon, bolum: formBolum, bakim: [] }, kayit));
+    }
+  }
+
+  if(!state.turler.some(t => kucuk(t) === kucuk(tur))){
+    state.turler.push(tur);
+    genelKaydet();
+  }
+  formKapat();
+  renderAktif();
+}
+
+/* ===================== DETAY / BAKIM ===================== */
+function detayAc(id){
+  detayAcikId = id;
+  $("detayModal").hidden = false;
+  detayGoster(id);
+}
+
+function detayKapat(){
+  $("detayModal").hidden = true;
+  detayAcikId = null;
+  renderAktif();
+}
+
+function detayGoster(id){
+  const g = state.gruplar.find(x => x.id === id);
+  if(!g){ detayKapat(); return; }
+  const bakim = (g.bakim || []).slice().sort((a, b) => String(b.tarih || "").localeCompare(String(a.tarih || "")));
+  const bakimHtml = bakim.length
+    ? bakim.map(b => `<div class="bakimSatir">
+        <div><b>${esc(tarihGoster(b.tarih))}</b> · ${esc(b.aciklama)}${b.yapan ? ` <span class="soluk">(${esc(b.yapan)})</span>` : ""}</div>
+        <button class="kucukBtn" onclick="bakimSil('${b.id}')">Sil</button>
+      </div>`).join("")
+    : '<div class="soluk">Henüz bakım kaydı yok.</div>';
+
+  $("detayIcerik").innerHTML = `
+    <h2>${esc(g.tur)}</h2>
+    <div class="soluk">${esc(g.lokasyon)} · ${esc(g.bolum)}</div>
+    <div class="bilgiTablo">
+      <div><span>Adet</span><b>${g.adet}</b></div>
+      <div><span>Arızalı</span><b class="${g.ariza ? "kirmiziYazi" : ""}">${g.ariza}</b></div>
+      <div><span>Kapasite</span><b>${esc(g.kapasite) || "-"}</b></div>
+      <div><span>Marka</span><b>${esc(g.marka) || "-"}</b></div>
+      <div><span>Model</span><b>${esc(g.model) || "-"}</b></div>
+      <div><span>Notlar</span><b>${esc(g.notlar) || "-"}</b></div>
+    </div>
+    <div class="aksiyonlar">
+      <button class="btn ikincil" onclick="cihazFormAc('${g.id}')">Düzenle</button>
+      <button class="btnTehlike" onclick="grupSil('${g.id}')">Kaydı Sil</button>
+    </div>
+    <h3>Bakım Kayıtları</h3>
+    <div class="bakimListe">${bakimHtml}</div>
+    <div class="bakimForm">
+      <input type="date" id="bTarih" value="${bugun()}">
+      <input id="bYapan" placeholder="Yapan kişi (isteğe bağlı)">
+      <input id="bAciklama" placeholder="Yapılan işlem">
+      <button class="btn" onclick="bakimEkle()">Bakım Kaydı Ekle</button>
+    </div>
+    <div class="aksiyonlar sag" style="margin-top:16px">
+      <button class="btn ikincil" onclick="detayKapat()">Kapat</button>
+    </div>`;
+}
+
+function bakimEkle(){
+  if(!yazmayaHazir()) return;
+  const g = state.gruplar.find(x => x.id === detayAcikId);
+  if(!g) return;
+  const aciklama = metin($("bAciklama").value);
+  if(!aciklama){ alert("Yapılan işlemi yazın."); return; }
+  const bakim = (g.bakim || []).concat([{
+    id: uid(),
+    tarih: $("bTarih").value || bugun(),
+    aciklama,
+    yapan: metin($("bYapan").value)
+  }]);
+  FB.kayitYaz(g.id, { bakim });
+}
+
+function bakimSil(bid){
+  if(!yazmayaHazir()) return;
+  const g = state.gruplar.find(x => x.id === detayAcikId);
+  if(!g) return;
+  if(!confirm("Bu bakım kaydı silinsin mi?")) return;
+  FB.kayitYaz(g.id, { bakim: (g.bakim || []).filter(b => b.id !== bid) });
+}
+
+function grupSil(id){
+  if(!yazmayaHazir()) return;
+  const g = state.gruplar.find(x => x.id === id);
+  if(!g) return;
+  if(!confirm(`"${g.tur}" kaydı tamamen silinsin mi?`)) return;
+  FB.kayitSil(id);
+  detayKapat();
+}
+
+/* ===================== EXCEL'DEN TOPLU AKTARMA ===================== */
+async function importYapistir(){
+  if(!yazmayaHazir()) return;
+  const alan = $("yapistirAlan");
+  const mesaj = $("yapistirMesaj");
+  const satirlar = alan.value.split(/\r?\n/);
+  partiBolumler = {};
+  const harita = new Map();
+  const atlanan = [];
+  const mahaller = tumMahaller();
+
+  satirlar.forEach((satir, idx) => {
+    if(!satir.trim()) return;
+    const ayrac = satir.includes("\t") ? "\t" : ";";
+    const h = satir.split(ayrac).map(x => x.trim());
+    if(kucuk(h[0]) === "mahal") return;
+    const no = idx + 1;
+
+    const mahal = mahaller.find(m => kucuk(m) === kucuk(h[0]));
+    if(!mahal){
+      atlanan.push(`Satır ${no}: mahal bulunamadı${h[0] ? ` ("${h[0]}")` : ""}`);
+      return;
+    }
+    if(!h[2]){
+      atlanan.push(`Satır ${no}: cihaz türü boş`);
+      return;
+    }
+    const adet = parseInt(h[3], 10);
+    if(isNaN(adet) || adet < 0){
+      atlanan.push(`Satır ${no}: adet geçersiz ("${h[3] || ""}")`);
+      return;
+    }
+    let ariza = parseInt(h[4] || "0", 10);
+    if(isNaN(ariza) || ariza < 0) ariza = 0;
+
+    const bolum = bolumBul(mahal, h[1] || "");
+    const tur = turBul(h[2]);
+    const kapasite = metin(h[5]), marka = metin(h[6]), model = metin(h[7]), notlar = metin(h[8]);
+    const k = anahtar(mahal, bolum, tur, kapasite, marka, model);
+    const onceki = harita.get(k);
+    if(onceki){
+      onceki.adet += adet;
+      onceki.ariza += ariza;
+      if(notlar) onceki.notlar = notlar;
+    } else {
+      harita.set(k, { mahal, bolum, tur, kapasite, marka, model, notlar, adet, ariza });
+    }
+  });
+
+  const ops = [];
+  let eklenen = 0, guncellenen = 0;
+  harita.forEach(v => {
+    if(v.ariza > v.adet) v.ariza = v.adet;
+    const mevcut = state.gruplar.find(g =>
+      anahtar(g.lokasyon, g.bolum, g.tur, g.kapasite, g.marka, g.model) ===
+      anahtar(v.mahal, v.bolum, v.tur, v.kapasite, v.marka, v.model));
+    if(mevcut){
+      const veri = { adet: v.adet, ariza: v.ariza };
+      if(v.notlar) veri.notlar = v.notlar;
+      ops.push({ id: mevcut.id, veri });
+      guncellenen++;
+    } else {
+      ops.push({
+        id: uid(),
+        veri: {
+          lokasyon: v.mahal, bolum: v.bolum, tur: v.tur,
+          adet: v.adet, ariza: v.ariza, kapasite: v.kapasite,
+          marka: v.marka, model: v.model, notlar: v.notlar, bakim: []
+        }
+      });
+      eklenen++;
+    }
+  });
+
+  try {
+    await FB.topluIslem(ops);
+  } catch(e){
+    mesaj.className = "mesaj hata";
+    mesaj.textContent = "Kayıt buluta yazılamadı. İnternet bağlantınızı kontrol edin.";
+    return;
+  }
+  genelKaydet();
+
+  if(!atlanan.length) alan.value = "";
+  if(!eklenen && !guncellenen && !atlanan.length){
+    mesaj.className = "mesaj hata";
+    mesaj.textContent = "Yapıştırılan metinde aktarılacak satır bulunamadı.";
+  } else {
+    mesaj.className = "mesaj " + (atlanan.length ? "hata" : "ok");
+    mesaj.innerHTML = `${eklenen} yeni kayıt eklendi, ${guncellenen} kayıt güncellendi.` +
+      (atlanan.length ? `<br><b>Atlanan satırlar:</b><br>${atlanan.map(esc).join("<br>")}` : "");
+  }
+}
+
+/* ===================== YEDEK ===================== */
+function kayitVerisi(g){
+  return {
+    lokasyon: g.lokasyon || "",
+    bolum: g.bolum || BELIRSIZ,
+    tur: g.tur || "",
+    adet: Number(g.adet) || 0,
+    ariza: Number(g.ariza) || 0,
+    kapasite: g.kapasite || "",
+    marka: g.marka || "",
+    model: g.model || "",
+    notlar: g.notlar || "",
+    bakim: Array.isArray(g.bakim) ? g.bakim : []
+  };
+}
+
+function normalizeYedek(d){
+  let liste = [];
+  if(Array.isArray(d)) liste = ekipmanlardanGrupla(d);
+  else if(Array.isArray(d.gruplar)) liste = d.gruplar;
+  else if(Array.isArray(d.ekipman)) liste = ekipmanlardanGrupla(d.ekipman);
+
+  const gruplar = liste.map(g => {
+    const adet = Math.max(0, parseInt(g.adet, 10) || 0);
+    return {
+      id: g.id || uid(),
+      lokasyon: metin(g.lokasyon),
+      bolum: metin(g.bolum) || BELIRSIZ,
+      tur: metin(g.tur),
+      adet,
+      ariza: Math.min(adet, Math.max(0, parseInt(g.ariza, 10) || 0)),
+      kapasite: metin(g.kapasite),
+      marka: metin(g.marka),
+      model: metin(g.model),
+      notlar: g.notlar ? String(g.notlar) : "",
+      bakim: Array.isArray(g.bakim) ? g.bakim : []
+    };
+  }).filter(g => g.lokasyon && g.tur);
+
+  const bolumler = (d.bolumler && typeof d.bolumler === "object" && !Array.isArray(d.bolumler))
+    ? d.bolumler : clone(VARSAYILAN_BOLUMLER);
+  const turler = (Array.isArray(d.turler) && d.turler.length) ? d.turler.slice() : clone(VARSAYILAN_TURLER);
+  return { gruplar, bolumler, turler };
+}
+
+// Eski ekipmanlardanGrupla (yalnızca eski yedek dosyaları için)
+function ekipmanlardanGrupla(liste){
+  const harita = new Map();
+  (liste || []).forEach(e => {
+    const lokasyon = metin(e.lokasyon || e.mahal || "");
+    const bolum = metin(e.bolum || "") || BELIRSIZ;
+    const tur = metin(e.tur || "");
+    if(!lokasyon || !tur) return;
+    const kapasite = metin(e.kapasite), marka = metin(e.marka), model = metin(e.model);
+    const k = anahtar(lokasyon, bolum, tur, kapasite, marka, model);
+    const arizali = /ar[ıi]zal/i.test(String(e.durum || ""));
+    if(!harita.has(k)){
+      harita.set(k, { id: uid(), lokasyon, bolum, tur, adet: 0, ariza: 0, kapasite, marka, model, notlar: "", bakim: [] });
+    }
+    const g = harita.get(k);
+    g.adet += 1;
+    if(arizali) g.ariza += 1;
+    if(e.notlar && !g.notlar) g.notlar = metin(e.notlar);
+    if(Array.isArray(e.bakim)) g.bakim.push(...e.bakim);
+  });
+  return [...harita.values()];
+}
+
+function yedekAl(){
+  if(!yazmayaHazir()) return;
+  const veri = {
+    uygulama: "mekanik_takip",
+    versiyon: 4,
+    gruplar: state.gruplar.map(kayitVerisi).map((g, i) => Object.assign({ id: state.gruplar[i].id }, g)),
+    bolumler: state.bolumler,
+    turler: state.turler,
+    gorsel: { logo: gorsel.logo, arka: gorsel.arka }
+  };
+  const blob = new Blob([JSON.stringify(veri, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "mekanik_yedek_" + bugun() + ".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function yedekYukle(input){
+  const dosya = input.files && input.files[0];
+  if(!dosya) return;
+  if(!yazmayaHazir()){ input.value = ""; return; }
+  const okuyucu = new FileReader();
+  okuyucu.onload = async () => {
+    let d = null;
+    try { d = JSON.parse(okuyucu.result); } catch(e){ d = null; }
+    const gecerli = d && (Array.isArray(d) || Array.isArray(d.gruplar) || Array.isArray(d.ekipman));
+    if(!gecerli){
+      alert("Yedek dosyası okunamadı. Doğru bir yedek dosyası seçtiğinizden emin olun.");
+      input.value = "";
+      return;
+    }
+    if(!confirm("Buluttaki TÜM kayıtlar bu yedekle değiştirilecek. Devam edilsin mi?")){
+      input.value = "";
+      return;
+    }
+    const yeni = normalizeYedek(d);
+    const yeniIdler = new Set(yeni.gruplar.map(g => g.id));
+    const ops = state.gruplar
+      .filter(g => !yeniIdler.has(g.id))
+      .map(g => ({ id: g.id, veri: null }));
+    yeni.gruplar.forEach(g => ops.push({ id: g.id, veri: kayitVerisi(g), tam: true }));
+
+    try {
+      await FB.topluIslem(ops);
+      await FB.belgeYaz(["ayarlar", "genel"], { bolumler: yeni.bolumler, turler: yeni.turler });
+      if(d.gorsel && typeof d.gorsel === "object"){
+        if(typeof d.gorsel.logo === "string") FB.belgeYaz(["ayarlar", "logo"], { data: d.gorsel.logo });
+        if(typeof d.gorsel.arka === "string") FB.belgeYaz(["ayarlar", "arka"], { data: d.gorsel.arka });
+      }
+      alert("Yedek buluta yüklendi.");
+    } catch(e){
+      alert("Yükleme tamamlanamadı. İnternet bağlantınızı kontrol edin.");
+    }
+    input.value = "";
+  };
+  okuyucu.readAsText(dosya, "UTF-8");
+}
+
+/* ===================== BAŞLAT ===================== */
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape"){
+    detayKapat();
+    formKapat();
+    menuKapat();
+  }
+});
+
+// Firebase modülü yüklenince oturum dinlemeye başla
+window.addEventListener("fbhazir", () => {
+  fbHazirMi = true;
+  oturumIzle();
+});
+
+gorselCacheOku();
+gorselleriUygula();
+renderAktif();
+
+setTimeout(() => {
+  $("logoAsama").hidden = true;
+  $("yukleme").hidden = false;
+  yuklemeBaslat();
+}, LOGO_SURE);
+
+// Firebase yüklenemezse (internet yok vb.) uyarı ver
+setTimeout(() => {
+  if(!fbHazirMi){
+    authHazir = true;
+    girisGoster();
+    uyariGoster("Sistem yüklenemedi. İnternet bağlantınızı kontrol edin.");
+    splashKontrol();
+  }
+}, 10000);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBTka25rM3MCy096CQH4hjKGsNn7ZQgBZ0",
+  authDomain: "mekanik-51738.firebaseapp.com",
+  projectId: "mekanik-51738",
+  storageBucket: "mekanik-51738.firebasestorage.app",
+  messagingSenderId: "713872400174",
+  appId: "1:713872400174:web:ed2d38e05814004d4064bf"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const hata = e => {
+  console.error(e);
+  if(window.uyariGoster) window.uyariGoster("Veritabanı hatası: " + (e && e.code ? e.code : "bilinmeyen"));
+};
+
+window.FB = {
+  girisYap: (eposta, sifre) => signInWithEmailAndPassword(auth, eposta, sifre),
+  cikisYap: () => signOut(auth),
+  authIzle: cb => onAuthStateChanged(auth, cb),
+
+  koleksiyonIzle: (ad, cb) => onSnapshot(
+    collection(db, ad),
+    s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))),
+    hata
+  ),
+
+  belgeIzle: (yol, cb) => onSnapshot(
+    doc(db, ...yol),
+    s => cb(s.exists() ? s.data() : null),
+    hata
+  ),
+
+  belgeYaz: (yol, veri) => setDoc(doc(db, ...yol), veri).catch(hata),
+
+  kayitYaz: (id, veri) => setDoc(doc(db, "gruplar", id), veri, { merge: true }).catch(hata),
+
+  kayitSil: id => deleteDoc(doc(db, "gruplar", id)).catch(hata),
+
+  // ops: [{ id, veri, tam }]  veri null ise silinir, tam true ise tamamen değiştirilir
+  topluIslem: async ops => {
+    for(let i = 0; i < ops.length; i += 400){
+      const batch = writeBatch(db);
+      ops.slice(i, i + 400).forEach(op => {
+        const ref = doc(db, "gruplar", op.id);
+        if(op.veri === null) batch.delete(ref);
+        else if(op.tam) batch.set(ref, op.veri);
+        else batch.set(ref, op.veri, { merge: true });
+      });
+      try {
+        await batch.commit();
+      } catch(e){
+        hata(e);
+        throw e;
+      }
+    }
+  }
+};
+
+window.dispatchEvent(new Event("fbhazir"));
+</script>
+</body>
+</html>
+```
