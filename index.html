@@ -140,36 +140,77 @@ body{
   inset:0;
   z-index:90;
   display:flex;
-  align-items:center;
-  justify-content:center;
   padding:18px;
+  overflow:auto;
   background:radial-gradient(circle at 30% 20%,#33598a 0%,#1f3a5f 45%,#0d1f35 100%);
+}
+.girisSaha{
+  margin:auto;
+  width:100%;
+  max-width:380px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
 }
 .girisKutu{
   background:#fff;
   border-radius:18px;
   padding:28px 24px 22px;
   width:100%;
-  max-width:380px;
   box-shadow:0 20px 50px rgba(0,0,0,.4);
 }
 .girisBaslik{text-align:center;margin-bottom:10px}
 .girisBaslik b{display:block;font-size:20px;letter-spacing:.12em;color:var(--primary)}
 .girisBaslik span{font-size:14px;color:var(--soluk)}
 .girisKutu .alan{margin-top:12px}
-.girisKutu .btn{width:100%;margin-top:14px;padding:12px}
-.hatirla{
+.girisKutu .btn{width:100%;margin-top:18px;padding:12px}
+.hatirlaSatir{
   display:flex;
   align-items:center;
   gap:8px;
   margin-top:14px;
-  font-size:14px;
+  font-size:15px;
   color:var(--yazi);
   cursor:pointer;
   user-select:none;
 }
-.hatirla input{width:auto;margin:0;padding:0;accent-color:var(--primary);cursor:pointer}
+.hatirlaSatir input{width:auto;margin:0;padding:0;accent-color:var(--primary)}
+.linkBtn{
+  display:block;
+  width:100%;
+  margin-top:10px;
+  background:none;
+  border:none;
+  color:var(--primary);
+  font:inherit;
+  font-size:14px;
+  text-decoration:underline;
+  cursor:pointer;
+  padding:6px;
+}
 .girisMesaj{min-height:20px;margin-top:12px;font-size:14px;color:var(--kirmizi);text-align:center}
+.girisMesaj.ok{color:#166534}
+.siteKutu{
+  background:rgba(255,255,255,.96);
+  border-radius:18px;
+  padding:18px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.siteBaslik{font-size:15px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.siteAdres{
+  background:#f5f8fc;
+  border:1px solid var(--sinir);
+  border-radius:10px;
+  padding:10px 12px;
+  font-family:Consolas,monospace;
+  font-size:13px;
+  color:var(--primary);
+  word-break:break-all;
+}
+.siteKutu .btn{width:100%;margin-top:10px}
+.siteIpucu{margin-top:12px;font-size:14px;color:var(--yazi)}
+.siteIpucu summary{cursor:pointer;font-weight:600;color:var(--primary)}
+.siteIpucu ul{margin:8px 0 0;padding-left:20px;line-height:1.6}
 /* ===== Ana uygulama ===== */
 #uygulama{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
 .topbar{
@@ -543,8 +584,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
         <div class="halka"></div>
         <div class="logoKart">
           <img id="splashLogo" alt="Milli Saraylar" hidden>
-          <div id="logoYedek" class="logoYedek" hidden>MİLLİ
-SARAYLAR</div>
+          <div id="logoYedek" class="logoYedek" hidden>MİLLİ<br>SARAYLAR</div>
         </div>
       </div>
       <div class="splashAlt">Mekanik Ekipman Takip</div>
@@ -560,26 +600,42 @@ SARAYLAR</div>
 </div>
 <!-- Giriş ekranı -->
 <div id="giris" hidden>
-  <form class="girisKutu" onsubmit="girisYap(); return false;">
-    <div class="girisBaslik">
-      <b>MİLLİ SARAYLAR</b>
-      <span>Mekanik Ekipman Takip</span>
+  <div class="girisSaha">
+    <form class="girisKutu" onsubmit="girisYap(); return false;">
+      <div class="girisBaslik">
+        <b>MİLLİ SARAYLAR</b>
+        <span>Mekanik Ekipman Takip</span>
+      </div>
+      <div class="alan">
+        <label for="gEmail">E-posta</label>
+        <input id="gEmail" type="email" autocomplete="username">
+      </div>
+      <div class="alan">
+        <label for="gSifre">Şifre</label>
+        <input id="gSifre" type="password" autocomplete="current-password">
+      </div>
+      <label class="hatirlaSatir">
+        <input id="gHatirla" type="checkbox">
+        Beni hatırla
+      </label>
+      <button id="gBtn" class="btn" type="submit">Giriş Yap</button>
+      <div id="gMesaj" class="girisMesaj"></div>
+      <button type="button" class="linkBtn" onclick="sifreUnuttum()">Şifremi unuttum</button>
+    </form>
+    <div class="siteKutu">
+      <div class="siteBaslik">Bu sitenin adresi</div>
+      <div id="siteAdres" class="siteAdres"></div>
+      <button type="button" class="btn ikincil" onclick="adresKopyala()">Adresi Kopyala</button>
+      <details class="siteIpucu">
+        <summary>Ana ekrana nasıl eklenir?</summary>
+        <ul>
+          <li><b>Telefon (Android, Chrome):</b> Sağ üstteki ⋮ menüsü → Ana ekrana ekle</li>
+          <li><b>iPhone (Safari):</b> Alttaki paylaş düğmesi → Ana Ekrana Ekle</li>
+          <li><b>Bilgisayar:</b> Adres çubuğundaki yıldız simgesi → Yer imine ekle (ya da Ctrl + D)</li>
+        </ul>
+      </details>
     </div>
-    <div class="alan">
-      <label for="gEmail">E-posta</label>
-      <input id="gEmail" type="email" autocomplete="username">
-    </div>
-    <div class="alan">
-      <label for="gSifre">Şifre</label>
-      <input id="gSifre" type="password" autocomplete="current-password">
-    </div>
-    <label class="hatirla" for="gHatirla">
-      <input id="gHatirla" type="checkbox">
-      Beni hatırla
-    </label>
-    <button id="gBtn" class="btn" type="submit">Giriş Yap</button>
-    <div id="gMesaj" class="girisMesaj"></div>
-  </form>
+  </div>
 </div>
 <div id="uygulama">
   <header class="topbar">
@@ -635,6 +691,12 @@ SARAYLAR</div>
     <h3>Hesap</h3>
     <p id="hesapEposta"></p>
     <button class="btnTehlike" onclick="cikisYap()">Çıkış Yap</button>
+  </div>
+  <div class="menuBolum">
+    <h3>Site Adresi</h3>
+    <p>Bu adresi yer imine ekleyebilir veya telefonda ana ekrana ekleyebilirsiniz.</p>
+    <div id="menuAdres" class="siteAdres"></div>
+    <button class="btn ikincil" onclick="adresKopyala()">Adresi Kopyala</button>
   </div>
   <div class="menuBolum">
     <h3>Logo ve Arka Plan</h3>
@@ -743,6 +805,7 @@ SARAYLAR</div>
 const LOGO_SURE = 2000;
 const YUKLEME_SURE = 3000;
 const GORSEL_CACHE = "mekanik_gorsel_cache";
+const EPOSTA_KEY = "mekanik_hatirla_eposta";
 const BELIRSIZ = "Bölüm belirtilmemiş";
 const MAHALLER = [
   "Dolmabahçe Sarayı", "Topkapı Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı",
@@ -893,14 +956,17 @@ function girisGoster(){
 }
 function girisGizle(){
   $("giris").hidden = true;
-  $("gMesaj").textContent = "";
+  girisMesaj("");
 }
-function girisMesaj(t){
+// ok = true ise mesaj yeşil görünür
+function girisMesaj(t, ok){
+  $("gMesaj").className = "girisMesaj" + (ok ? " ok" : "");
   $("gMesaj").textContent = t;
 }
 function girisHataMetni(kod){
   const m = {
     "auth/invalid-email": "E-posta adresi geçersiz.",
+    "auth/missing-email": "E-posta adresi girin.",
     "auth/missing-password": "Şifre girin.",
     "auth/invalid-credential": "E-posta veya şifre hatalı.",
     "auth/wrong-password": "E-posta veya şifre hatalı.",
@@ -911,6 +977,15 @@ function girisHataMetni(kod){
     "auth/unauthorized-domain": "Bu adres Firebase'de yetkili değil. Yöneticiye haber verin."
   };
   return m[kod] || "Giriş yapılamadı. Bilgileri kontrol edin.";
+}
+// Kayıtlı e-postayı giriş kutusuna yazar ve "Beni hatırla" kutusunu işaretler
+function girisFormHazirla(){
+  let kayitli = "";
+  try { kayitli = localStorage.getItem(EPOSTA_KEY) || ""; } catch(e){}
+  if(kayitli){
+    $("gEmail").value = kayitli;
+    $("gHatirla").checked = true;
+  }
 }
 async function girisYap(){
   if(!fbHazirMi){
@@ -928,6 +1003,10 @@ async function girisYap(){
   girisMesaj("Giriş yapılıyor...");
   try {
     await FB.girisYap(eposta, sifre, hatirla);
+    try {
+      if(hatirla) localStorage.setItem(EPOSTA_KEY, eposta);
+      else localStorage.removeItem(EPOSTA_KEY);
+    } catch(e){}
     $("gSifre").value = "";
     girisMesaj("");
   } catch(e){
@@ -936,10 +1015,51 @@ async function girisYap(){
     $("gBtn").disabled = false;
   }
 }
+async function sifreUnuttum(){
+  if(!fbHazirMi){
+    girisMesaj("Sistem yüklenemedi. İnternet bağlantınızı kontrol edin.");
+    return;
+  }
+  const eposta = $("gEmail").value.trim();
+  if(!eposta){
+    girisMesaj("Önce e-posta adresinizi yazın.");
+    return;
+  }
+  try {
+    await FB.sifreSifirla(eposta);
+    girisMesaj("Şifre sıfırlama bağlantısı e-posta adresinize gönderildi. Spam klasörüne de bakın.", true);
+  } catch(e){
+    girisMesaj(girisHataMetni(e.code));
+  }
+}
 async function cikisYap(){
   if(!confirm("Çıkış yapmak istediğinize emin misiniz?")) return;
   menuKapat();
   try { await FB.cikisYap(); } catch(e){ uyariGoster("Çıkış yapılamadı."); }
+}
+/* ===================== SİTE ADRESİ ===================== */
+function siteAdresiYaz(){
+  const adres = location.href.split(/[?#]/)[0];
+  $("siteAdres").textContent = adres;
+  $("menuAdres").textContent = adres;
+}
+async function adresKopyala(){
+  const adres = location.href.split(/[?#]/)[0];
+  let ok = false;
+  try {
+    await navigator.clipboard.writeText(adres);
+    ok = true;
+  } catch(e){
+    const t = document.createElement("textarea");
+    t.value = adres;
+    t.style.position = "fixed";
+    t.style.opacity = "0";
+    document.body.appendChild(t);
+    t.select();
+    try { ok = document.execCommand("copy"); } catch(err){}
+    t.remove();
+  }
+  uyariGoster(ok ? "Adres kopyalandı." : "Kopyalanamadı. Adresi elle seçip kopyalayın.");
 }
 /* ===================== GÖRSELLER (LOGO / ARKA PLAN) ===================== */
 function gorselCacheOku(){
@@ -1650,6 +1770,8 @@ window.addEventListener("fbhazir", () => {
   fbHazirMi = true;
   oturumIzle();
 });
+siteAdresiYaz();
+girisFormHazirla();
 gorselCacheOku();
 gorselleriUygula();
 renderAktif();
@@ -1672,7 +1794,8 @@ setTimeout(() => {
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
   getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-  setPersistence, browserLocalPersistence, browserSessionPersistence
+  setPersistence, browserLocalPersistence, browserSessionPersistence,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch
@@ -1693,11 +1816,12 @@ const hata = e => {
   if(window.uyariGoster) window.uyariGoster("Veritabanı hatası: " + (e && e.code ? e.code : "bilinmeyen"));
 };
 window.FB = {
-  // hatirla: true ise giriş tarayıcıda kalıcı olur, false ise yalnızca bu oturum boyunca geçerli olur
+  // hatirla true ise giriş kalıcı olur, false ise tarayıcı kapanınca çıkış yapılır
   girisYap: async (eposta, sifre, hatirla) => {
     await setPersistence(auth, hatirla ? browserLocalPersistence : browserSessionPersistence);
     return signInWithEmailAndPassword(auth, eposta, sifre);
   },
+  sifreSifirla: eposta => sendPasswordResetEmail(auth, eposta),
   cikisYap: () => signOut(auth),
   authIzle: cb => onAuthStateChanged(auth, cb),
   koleksiyonIzle: (ad, cb) => onSnapshot(
