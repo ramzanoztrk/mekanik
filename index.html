@@ -31,7 +31,6 @@ body{
   background:#376678;
   min-height:100vh;
 }
-
 /* Arka plan katmanları */
 .zeminArka{
   position:fixed;
@@ -55,7 +54,6 @@ body{
   opacity:var(--logo-opacity);
   filter:grayscale(100%);
 }
-
 /* ===== Açılış ekranı ===== */
 #splash{
   position:fixed;
@@ -132,12 +130,10 @@ body{
 }
 .yuzde{margin-top:10px;font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
 .fadeIn{animation:fadeIn .6s ease both}
-
 @keyframes logoGiris{from{opacity:0;transform:scale(.8) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes nabiz{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.22);opacity:0}}
 @keyframes noktaYan{0%,100%{opacity:.2}50%{opacity:1}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
 /* ===== Giriş ekranı ===== */
 #giris{
   position:fixed;
@@ -161,9 +157,19 @@ body{
 .girisBaslik b{display:block;font-size:20px;letter-spacing:.12em;color:var(--primary)}
 .girisBaslik span{font-size:14px;color:var(--soluk)}
 .girisKutu .alan{margin-top:12px}
-.girisKutu .btn{width:100%;margin-top:18px;padding:12px}
+.girisKutu .btn{width:100%;margin-top:14px;padding:12px}
+.hatirla{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:14px;
+  font-size:14px;
+  color:var(--yazi);
+  cursor:pointer;
+  user-select:none;
+}
+.hatirla input{width:auto;margin:0;padding:0;accent-color:var(--primary);cursor:pointer}
 .girisMesaj{min-height:20px;margin-top:12px;font-size:14px;color:var(--kirmizi);text-align:center}
-
 /* ===== Ana uygulama ===== */
 #uygulama{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
 .topbar{
@@ -198,7 +204,6 @@ body{
 .markaUst{font-weight:700;letter-spacing:.12em;font-size:17px}
 .markaAlt{font-size:13px;opacity:.8}
 .topbarSag{margin-left:auto;font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
-
 main{width:100%;max-width:1100px;margin:0 auto;padding:22px 16px 30px;flex:1}
 .sayfaBaslik{
   display:flex;
@@ -373,7 +378,6 @@ input:focus,select:focus,textarea:focus{
 }
 .sayac{font-size:14px;color:#fff;margin-bottom:12px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
 footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
-
 /* ===== Pencereler ===== */
 .modal{
   position:fixed;
@@ -426,7 +430,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
 }
 .bakimForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .bakimForm .btn{grid-column:1/-1}
-
 /* ===== Menü (sol çekmece) ===== */
 #drawerBg{position:fixed;inset:0;z-index:40;background:rgba(15,25,40,.35)}
 #drawer{
@@ -499,7 +502,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
 .mesaj.hata{background:#fef2f2;color:#991b1b}
 .mesaj.ok{background:#f0fdf4;color:#166534}
 .gizli{display:none}
-
 /* ===== Bildirim ===== */
 #toast{
   position:fixed;
@@ -520,7 +522,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
   transition:opacity .3s;
 }
 #toast.goster{opacity:1}
-
 @media (max-width:600px){
   .ozetSerit{gap:8px}
   .ozetKutu b{font-size:20px}
@@ -532,10 +533,8 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
 </style>
 </head>
 <body>
-
 <div id="zeminArka" class="zeminArka"></div>
 <div id="zeminLogo" class="zeminLogo"></div>
-
 <!-- Açılış ekranı -->
 <div id="splash">
   <div class="splashIcerik">
@@ -544,7 +543,8 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
         <div class="halka"></div>
         <div class="logoKart">
           <img id="splashLogo" alt="Milli Saraylar" hidden>
-          <div id="logoYedek" class="logoYedek" hidden>MİLLİ<br>SARAYLAR</div>
+          <div id="logoYedek" class="logoYedek" hidden>MİLLİ
+SARAYLAR</div>
         </div>
       </div>
       <div class="splashAlt">Mekanik Ekipman Takip</div>
@@ -558,7 +558,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     </div>
   </div>
 </div>
-
 <!-- Giriş ekranı -->
 <div id="giris" hidden>
   <form class="girisKutu" onsubmit="girisYap(); return false;">
@@ -574,11 +573,14 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       <label for="gSifre">Şifre</label>
       <input id="gSifre" type="password" autocomplete="current-password">
     </div>
+    <label class="hatirla" for="gHatirla">
+      <input id="gHatirla" type="checkbox">
+      Beni hatırla
+    </label>
     <button id="gBtn" class="btn" type="submit">Giriş Yap</button>
     <div id="gMesaj" class="girisMesaj"></div>
   </form>
 </div>
-
 <div id="uygulama">
   <header class="topbar">
     <button class="menuBtn" onclick="menuAc()" aria-label="Menü">&#8942;</button>
@@ -588,7 +590,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     </div>
     <div id="topbarSag" class="topbarSag"></div>
   </header>
-
   <main>
     <!-- 1. Seviye: Mahaller -->
     <section id="viewMahaller">
@@ -597,7 +598,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       <input id="mahalArama" class="arama" placeholder="Mahal ara..." oninput="renderAktif()">
       <div id="mahalGrid" class="grid"></div>
     </section>
-
     <!-- 2. Seviye: Bölümler -->
     <section id="viewMahal" hidden>
       <button class="geriBtn" onclick="mahallereDon()">← Mahallere dön</button>
@@ -607,7 +607,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       </div>
       <div id="bolumGrid" class="grid"></div>
     </section>
-
     <!-- 3. Seviye: Cihazlar -->
     <section id="viewBolum" hidden>
       <button class="geriBtn" onclick="bolumGeri()">← Bölümlere dön</button>
@@ -623,10 +622,8 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       <div id="ekGrid" class="grid"></div>
     </section>
   </main>
-
   <footer>Milli Saraylar · Mekanik Ekipman Takip</footer>
 </div>
-
 <!-- Sol menü -->
 <div id="drawerBg" hidden onclick="menuKapat()"></div>
 <aside id="drawer" aria-label="Menü">
@@ -634,17 +631,14 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <strong>Menü</strong>
     <button class="kapatBtn" onclick="menuKapat()">×</button>
   </div>
-
   <div class="menuBolum">
     <h3>Hesap</h3>
     <p id="hesapEposta"></p>
     <button class="btnTehlike" onclick="cikisYap()">Çıkış Yap</button>
   </div>
-
   <div class="menuBolum">
     <h3>Logo ve Arka Plan</h3>
     <p>Seçtiğiniz resimler bulutta saklanır ve tüm kullanıcılarda görünür.</p>
-
     <div class="gorselSatir">
       <img id="logoOnizleme" class="gorselOnizleme" alt="" hidden>
       <div class="gorselBilgi">
@@ -657,7 +651,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       </div>
     </div>
     <input type="file" id="logoDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'logo')">
-
     <div class="gorselSatir">
       <img id="arkaOnizleme" class="gorselOnizleme" alt="" hidden>
       <div class="gorselBilgi">
@@ -671,16 +664,15 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     </div>
     <input type="file" id="arkaDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'arka')">
   </div>
-
   <div class="menuBolum">
     <h3>Excel'den Toplu Aktar</h3>
-    <p>Excel'de satırları seçip kopyalayın ve aşağıya yapıştırın. Sütun sırası:<br>
+    <p>Excel'de satırları seçip kopyalayın ve aşağıya yapıştırın. Sütun sırası:
+
     <b>Mahal; Bölüm; Cihaz Türü; Adet; Arızalı Adet; Kapasite; Marka; Model; Notlar</b></p>
     <textarea id="yapistirAlan" placeholder="Satırları buraya yapıştırın"></textarea>
     <button class="btn" onclick="importYapistir()">Aktar</button>
     <div id="yapistirMesaj"></div>
   </div>
-
   <div class="menuBolum">
     <h3>Cihaz Türleri</h3>
     <div class="satirForm">
@@ -690,7 +682,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <div id="turListe"></div>
     <button class="btn ikincil" onclick="varsayilanTurleriYukle()">Varsayılan listeyi geri yükle</button>
   </div>
-
   <div class="menuBolum">
     <h3>Yedek</h3>
     <p>Yedek Al, tüm kayıtların bilgisayarınıza dosya olarak kaydedilmesini sağlar. Yedek Yükle, buluttaki tüm kayıtları bu dosyadaki kayıtlarla değiştirir.</p>
@@ -699,14 +690,12 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <input type="file" id="yedekDosya" class="gizli" accept=".json,application/json" onchange="yedekYukle(this)">
   </div>
 </aside>
-
 <!-- Cihaz detay penceresi -->
 <div id="detayModal" class="modal" hidden>
   <div class="modalKutu">
     <div id="detayIcerik"></div>
   </div>
 </div>
-
 <!-- Cihaz ekle / düzenle penceresi -->
 <div id="formModal" class="modal" hidden>
   <div class="modalKutu">
@@ -748,16 +737,13 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     </div>
   </div>
 </div>
-
 <div id="toast"></div>
-
 <script>
 /* ===================== SABİTLER ===================== */
 const LOGO_SURE = 2000;
 const YUKLEME_SURE = 3000;
 const GORSEL_CACHE = "mekanik_gorsel_cache";
 const BELIRSIZ = "Bölüm belirtilmemiş";
-
 const MAHALLER = [
   "Dolmabahçe Sarayı", "Topkapı Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı",
   "Yıldız Şale Köşkü", "Maslak Kasırları", "Beykoz Mecidiye Kasrı", "Küçüksu Kasrı",
@@ -769,7 +755,6 @@ const MAHALLER = [
   "Kayseri Abdullah Gül Müzesi", "Edirne Böcek Mektebi", "Edirne Mahmudiye Kışlası",
   "Vahdettin Köşkü", "Tarihi Kasımpaşa Divanhane Binası", "Tunuslu Hayrettin Paşa Konağı"
 ];
-
 const VARSAYILAN_TURLER = [
   "Üflemeli kazan", "Brülör", "Duvar Tipi Kazan", "Boyler", "Elektrikli Yangın Pompası",
   "Dizel Yangın Pompası", "Jokey Yangın Pompası", "Paket Hidroforlar", "Islak Hacim",
@@ -777,14 +762,12 @@ const VARSAYILAN_TURLER = [
   "Roof Top", "Isı Geri kazanım cihazı", "Hassas Klima", "Havuz", "Watermist",
   "Davlumbaz Söndürme", "Pre-action Vana"
 ];
-
 const VARSAYILAN_BOLUMLER = {
   "Dolmabahçe Sarayı": [
     "Askeri Kazan Dairesi", "İtfaiye Kazan Dairesi", "İdari Bina Kazan Dairesi",
     "Baltacılar Kazan Dairesi", "Bahçe Sulama Hidrofor"
   ]
 };
-
 /* ===================== YARDIMCILAR ===================== */
 const $ = id => document.getElementById(id);
 const clone = x => JSON.parse(JSON.stringify(x));
@@ -798,7 +781,6 @@ const tarihGoster = t => /^\d{4}-\d{2}-\d{2}$/.test(t || "") ? t.split("-").reve
 const bosMesaj = t => `<div class="bos">${esc(t)}</div>`;
 const toplamAdet = list => list.reduce((s, g) => s + (g.adet || 0), 0);
 const toplamAriza = list => list.reduce((s, g) => s + (g.ariza || 0), 0);
-
 /* ===================== DURUM ===================== */
 let state = { gruplar: [], bolumler: {}, turler: [] };
 let gorsel = { logo: "", arka: "" };
@@ -810,7 +792,6 @@ let duzenlenenId = null;
 let formLokasyon = null;
 let formBolum = null;
 let detayAcikId = null;
-
 let fbHazirMi = false;
 let authHazir = false;
 let kullaniciVar = false;
@@ -818,7 +799,6 @@ let veriDurum = { gruplar: false, genel: false };
 let dinleyiciler = [];
 let yuklemeBitti = false;
 let splashKapandi = false;
-
 /* ===================== BİLDİRİM / YAZMA KONTROLÜ ===================== */
 function uyariGoster(mesaj){
   const t = $("toast");
@@ -827,7 +807,6 @@ function uyariGoster(mesaj){
   clearTimeout(uyariGoster.zamanlayici);
   uyariGoster.zamanlayici = setTimeout(() => t.classList.remove("goster"), 5000);
 }
-
 function yazmayaHazir(){
   if(!kullaniciVar){ uyariGoster("Önce giriş yapın."); return false; }
   if(!veriDurum.gruplar || !veriDurum.genel){
@@ -836,22 +815,18 @@ function yazmayaHazir(){
   }
   return true;
 }
-
 // Bölüm ve cihaz türü listesini buluta yazar
 function genelKaydet(){
   FB.belgeYaz(["ayarlar", "genel"], { bolumler: state.bolumler, turler: state.turler });
 }
-
 // Kayıtlardaki cihaz türlerini listeye ekler (yalnızca ekranda)
 function turleriSenkron(){
   state.gruplar.forEach(g => turBul(g.tur));
 }
-
 /* ===================== VERİ DİNLEME (BULUT) ===================== */
 function veriDinleriBaslat(){
   veriDinleriDurdur();
   veriDurum = { gruplar: false, genel: false };
-
   dinleyiciler.push(FB.koleksiyonIzle("gruplar", liste => {
     state.gruplar = liste;
     veriDurum.gruplar = true;
@@ -860,7 +835,6 @@ function veriDinleriBaslat(){
     renderAktif();
     splashKontrol();
   }));
-
   dinleyiciler.push(FB.belgeIzle(["ayarlar", "genel"], d => {
     if(!d){
       // İlk kurulum: varsayılan bölüm ve tür listesini yaz
@@ -877,25 +851,21 @@ function veriDinleriBaslat(){
     renderAktif();
     splashKontrol();
   }));
-
   dinleyiciler.push(FB.belgeIzle(["ayarlar", "logo"], d => {
     gorsel.logo = d && d.data ? d.data : "";
     gorselCacheYaz();
     gorselleriUygula();
   }));
-
   dinleyiciler.push(FB.belgeIzle(["ayarlar", "arka"], d => {
     gorsel.arka = d && d.data ? d.data : "";
     gorselCacheYaz();
     gorselleriUygula();
   }));
 }
-
 function veriDinleriDurdur(){
   dinleyiciler.forEach(f => { try { f(); } catch(e){} });
   dinleyiciler = [];
 }
-
 /* ===================== OTURUM ===================== */
 function oturumIzle(){
   FB.authIzle(user => {
@@ -918,7 +888,6 @@ function oturumIzle(){
     splashKontrol();
   });
 }
-
 function girisGoster(){
   $("giris").hidden = false;
 }
@@ -929,7 +898,6 @@ function girisGizle(){
 function girisMesaj(t){
   $("gMesaj").textContent = t;
 }
-
 function girisHataMetni(kod){
   const m = {
     "auth/invalid-email": "E-posta adresi geçersiz.",
@@ -944,7 +912,6 @@ function girisHataMetni(kod){
   };
   return m[kod] || "Giriş yapılamadı. Bilgileri kontrol edin.";
 }
-
 async function girisYap(){
   if(!fbHazirMi){
     girisMesaj("Sistem yüklenemedi. İnternet bağlantınızı kontrol edin.");
@@ -952,6 +919,7 @@ async function girisYap(){
   }
   const eposta = $("gEmail").value.trim();
   const sifre = $("gSifre").value;
+  const hatirla = $("gHatirla").checked;
   if(!eposta || !sifre){
     girisMesaj("E-posta ve şifre girin.");
     return;
@@ -959,7 +927,7 @@ async function girisYap(){
   $("gBtn").disabled = true;
   girisMesaj("Giriş yapılıyor...");
   try {
-    await FB.girisYap(eposta, sifre);
+    await FB.girisYap(eposta, sifre, hatirla);
     $("gSifre").value = "";
     girisMesaj("");
   } catch(e){
@@ -968,13 +936,11 @@ async function girisYap(){
     $("gBtn").disabled = false;
   }
 }
-
 async function cikisYap(){
   if(!confirm("Çıkış yapmak istediğinize emin misiniz?")) return;
   menuKapat();
   try { await FB.cikisYap(); } catch(e){ uyariGoster("Çıkış yapılamadı."); }
 }
-
 /* ===================== GÖRSELLER (LOGO / ARKA PLAN) ===================== */
 function gorselCacheOku(){
   try {
@@ -985,17 +951,14 @@ function gorselCacheOku(){
     }
   } catch(e){}
 }
-
 function gorselCacheYaz(){
   try { localStorage.setItem(GORSEL_CACHE, JSON.stringify(gorsel)); } catch(e){}
 }
-
 function gorselleriUygula(){
   $("zeminArka").style.backgroundImage = gorsel.arka
     ? `linear-gradient(rgba(15,35,60,.18),rgba(15,35,60,.26)), url("${gorsel.arka}")`
     : "";
   $("zeminLogo").style.backgroundImage = gorsel.logo ? `url("${gorsel.logo}")` : "";
-
   if(gorsel.logo){
     $("splashLogo").src = gorsel.logo;
     $("splashLogo").hidden = false;
@@ -1013,7 +976,6 @@ function gorselleriUygula(){
     $("logoDurum").textContent = "Seçilmedi";
     $("logoKaldirBtn").hidden = true;
   }
-
   if(gorsel.arka){
     $("arkaOnizleme").src = gorsel.arka;
     $("arkaOnizleme").hidden = false;
@@ -1026,7 +988,6 @@ function gorselleriUygula(){
     $("arkaKaldirBtn").hidden = true;
   }
 }
-
 function resimKucult(dosya, maxBoyut, tip, kalite, cb){
   const okuyucu = new FileReader();
   okuyucu.onload = () => {
@@ -1056,7 +1017,6 @@ function resimKucult(dosya, maxBoyut, tip, kalite, cb){
   okuyucu.onerror = () => alert("Dosya okunamadı.");
   okuyucu.readAsDataURL(dosya);
 }
-
 function gorselSecildi(input, tur){
   const dosya = input.files && input.files[0];
   if(!dosya) return;
@@ -1075,7 +1035,6 @@ function gorselSecildi(input, tur){
     FB.belgeYaz(["ayarlar", tur], { data: dataUrl });
   });
 }
-
 function gorselKaldir(tur){
   if(!yazmayaHazir()) return;
   gorsel[tur] = "";
@@ -1083,7 +1042,6 @@ function gorselKaldir(tur){
   gorselleriUygula();
   FB.belgeYaz(["ayarlar", tur], { data: "" });
 }
-
 /* ===================== AÇILIŞ EKRANI ===================== */
 function yuklemeBaslat(){
   const basla = Date.now();
@@ -1099,7 +1057,6 @@ function yuklemeBaslat(){
     }
   }, 40);
 }
-
 // Açılış ekranı; süre dolmuş, oturum bilgisi gelmiş ve (giriş varsa) veriler hazırsa kapanır
 function splashKontrol(){
   if(splashKapandi || !yuklemeBitti || !authHazir) return;
@@ -1108,7 +1065,6 @@ function splashKontrol(){
   $("splash").classList.add("kapan");
   setTimeout(() => { $("splash").hidden = true; }, 650);
 }
-
 /* ===================== MAHAL / BÖLÜM SORGULARI ===================== */
 function ekstraMahaller(){
   return [...new Set(state.gruplar.map(g => g.lokasyon))]
@@ -1119,7 +1075,6 @@ function mahalGruplari(m){ return state.gruplar.filter(g => kucuk(g.lokasyon) ==
 function bolumGruplari(m, b){
   return state.gruplar.filter(g => kucuk(g.lokasyon) === kucuk(m) && kucuk(g.bolum) === kucuk(b));
 }
-
 function bolumlerOf(m){
   const liste = [];
   const ekle = ad => { if(!liste.some(x => kucuk(x) === kucuk(ad))) liste.push(ad); };
@@ -1127,7 +1082,6 @@ function bolumlerOf(m){
   mahalGruplari(m).forEach(g => ekle(g.bolum));
   return liste;
 }
-
 function bolumAdiDuzelt(s){
   const t = metin(s);
   if(t && t === t.toLocaleUpperCase("tr") && t !== t.toLocaleLowerCase("tr")){
@@ -1135,7 +1089,6 @@ function bolumAdiDuzelt(s){
   }
   return t;
 }
-
 function bolumBul(mahal, ham){
   const ad = metin(ham) || BELIRSIZ;
   const mevcut = bolumlerOf(mahal).find(b => kucuk(b) === kucuk(ad));
@@ -1148,7 +1101,6 @@ function bolumBul(mahal, ham){
   state.bolumler[mahal].push(yeni);
   return yeni;
 }
-
 function turBul(ham){
   const t = metin(ham);
   const mevcut = state.turler.find(x => kucuk(x) === kucuk(t));
@@ -1156,7 +1108,6 @@ function turBul(ham){
   state.turler.push(t);
   return t;
 }
-
 /* ===================== GÖRÜNÜM / MENÜ ===================== */
 function renderAktif(){
   $("viewMahaller").hidden = gorunum !== "mahaller";
@@ -1167,13 +1118,11 @@ function renderAktif(){
   else mahalleriListele();
   turListeRender();
 }
-
 function goster(v){
   gorunum = v;
   renderAktif();
   window.scrollTo(0, 0);
 }
-
 function menuAc(){
   turListeRender();
   $("drawer").classList.add("acik");
@@ -1183,7 +1132,6 @@ function menuKapat(){
   $("drawer").classList.remove("acik");
   $("drawerBg").hidden = true;
 }
-
 function turListeRender(){
   const html = state.turler.map(t => {
     const kullanim = state.gruplar.filter(g => kucuk(g.tur) === kucuk(t)).length;
@@ -1191,7 +1139,6 @@ function turListeRender(){
   }).join("");
   $("turListe").innerHTML = html || '<div class="soluk">Tür yok.</div>';
 }
-
 function turEkle(){
   if(!yazmayaHazir()) return;
   const ad = metin($("yeniTur").value);
@@ -1202,7 +1149,6 @@ function turEkle(){
   $("yeniTur").value = "";
   turListeRender();
 }
-
 function turSil(ad){
   if(!yazmayaHazir()) return;
   if(state.gruplar.some(g => kucuk(g.tur) === kucuk(ad))){
@@ -1214,7 +1160,6 @@ function turSil(ad){
   genelKaydet();
   turListeRender();
 }
-
 function varsayilanTurleriYukle(){
   if(!yazmayaHazir()) return;
   if(!confirm("Tür listesi varsayılana döndürülecek. Kayıtlarda kullanılan özel türler korunacak. Devam edilsin mi?")) return;
@@ -1224,18 +1169,15 @@ function varsayilanTurleriYukle(){
   genelKaydet();
   turListeRender();
 }
-
 /* ===================== 1. SEVİYE: MAHALLER ===================== */
 function mahalleriListele(){
   const q = kucuk($("mahalArama").value);
   const toplamCihaz = toplamAdet(state.gruplar);
   const toplamAr = toplamAriza(state.gruplar);
-
   $("ozetSerit").innerHTML = `
     <div class="ozetKutu"><span>Mahal</span><b>${MAHALLER.length}</b></div>
     <div class="ozetKutu"><span>Toplam cihaz adedi</span><b>${toplamCihaz}</b></div>
     <div class="ozetKutu ${toplamAr ? "kirmizi" : ""}"><span>Arızalı</span><b>${toplamAr}</b></div>`;
-
   const liste = tumMahaller().filter(m => !q || kucuk(m).includes(q));
   $("mahalGrid").innerHTML = liste.length
     ? liste.map(m => {
@@ -1249,18 +1191,15 @@ function mahalleriListele(){
       }).join("")
     : bosMesaj("Aramanıza uyan mahal bulunamadı.");
 }
-
 function mahalAc(m){
   aktifMahal = m;
   aktifBolum = null;
   goster("mahal");
 }
-
 function mahallereDon(){
   aktifMahal = null;
   goster("mahaller");
 }
-
 /* ===================== 2. SEVİYE: BÖLÜMLER ===================== */
 function bolumleriListele(){
   $("mahalBaslik").textContent = aktifMahal;
@@ -1277,17 +1216,14 @@ function bolumleriListele(){
       }).join("")
     : bosMesaj("Bu mahalde henüz bölüm yok. '+ Bölüm Ekle' ile ekleyebilirsiniz.");
 }
-
 function bolumAc(b){
   aktifBolum = b;
   goster("bolum");
 }
-
 function bolumGeri(){
   aktifBolum = null;
   goster("mahal");
 }
-
 function bolumEkle(){
   if(!yazmayaHazir()) return;
   if(!aktifMahal) return;
@@ -1302,7 +1238,6 @@ function bolumEkle(){
   genelKaydet();
   renderAktif();
 }
-
 function bolumSil(){
   if(!yazmayaHazir()) return;
   const kayit = bolumGruplari(aktifMahal, aktifBolum).length;
@@ -1316,7 +1251,6 @@ function bolumSil(){
   aktifBolum = null;
   goster("mahal");
 }
-
 /* ===================== 3. SEVİYE: CİHAZLAR ===================== */
 function ekipmanlariListele(){
   $("bolumBaslik").textContent = aktifBolum;
@@ -1328,7 +1262,6 @@ function ekipmanlariListele(){
     ? liste.map(grupKart).join("")
     : bosMesaj(tum.length ? "Aramanıza uyan cihaz yok." : "Bu bölümde henüz cihaz yok. '+ Cihaz Ekle' ile ekleyebilirsiniz.");
 }
-
 function grupKart(g){
   const detay = [g.kapasite, g.marka, g.model].filter(Boolean).map(esc).join(" · ");
   return `<div class="kart cihazKart ${g.ariza > 0 ? "arizali" : ""}" data-id="${g.id}" onclick="detayAc(this.dataset.id)">
@@ -1344,7 +1277,6 @@ function grupKart(g){
     </div>
   </div>`;
 }
-
 function adetDegistir(id, d){
   if(!yazmayaHazir()) return;
   const g = state.gruplar.find(x => x.id === id);
@@ -1352,7 +1284,6 @@ function adetDegistir(id, d){
   const adet = Math.max(0, g.adet + d);
   FB.kayitYaz(id, { adet, ariza: Math.min(g.ariza, adet) });
 }
-
 /* ===================== CİHAZ FORMU ===================== */
 function cihazFormAc(id){
   if(!yazmayaHazir()) return;
@@ -1366,13 +1297,11 @@ function cihazFormAc(id){
   }
   $("formBaslik").textContent = g ? "Cihazı Düzenle" : "Yeni Cihaz Ekle";
   $("formYer").textContent = formLokasyon + " · " + formBolum;
-
   const turler = state.turler.slice();
   if(g && !turler.some(t => kucuk(t) === kucuk(g.tur))) turler.unshift(g.tur);
   $("c_tur").innerHTML = turler.map(t =>
     `<option value="${esc(t)}" ${g && kucuk(g.tur) === kucuk(t) ? "selected" : ""}>${esc(t)}</option>`
   ).join("");
-
   $("c_adet").value = g ? g.adet : 1;
   $("c_ariza").value = g ? g.ariza : 0;
   $("c_kapasite").value = g ? (g.kapasite || "") : "";
@@ -1381,12 +1310,10 @@ function cihazFormAc(id){
   $("c_notlar").value = g ? (g.notlar || "") : "";
   $("formModal").hidden = false;
 }
-
 function formKapat(){
   $("formModal").hidden = true;
   duzenlenenId = null;
 }
-
 function cihazKaydet(){
   if(!yazmayaHazir()) return;
   const tur = $("c_tur").value;
@@ -1396,7 +1323,6 @@ function cihazKaydet(){
   if(isNaN(adet) || adet < 0){ alert("Adet 0 veya daha büyük bir sayı olmalı."); return; }
   if(isNaN(ariza) || ariza < 0) ariza = 0;
   if(ariza > adet){ alert("Arızalı adet, toplam adetten fazla olamaz."); return; }
-
   const kayit = {
     tur, adet, ariza,
     kapasite: metin($("c_kapasite").value),
@@ -1404,7 +1330,6 @@ function cihazKaydet(){
     model: metin($("c_model").value),
     notlar: $("c_notlar").value.trim()
   };
-
   if(duzenlenenId){
     FB.kayitYaz(duzenlenenId, kayit);
   } else {
@@ -1419,7 +1344,6 @@ function cihazKaydet(){
       FB.kayitYaz(uid(), Object.assign({ lokasyon: formLokasyon, bolum: formBolum, bakim: [] }, kayit));
     }
   }
-
   if(!state.turler.some(t => kucuk(t) === kucuk(tur))){
     state.turler.push(tur);
     genelKaydet();
@@ -1427,20 +1351,17 @@ function cihazKaydet(){
   formKapat();
   renderAktif();
 }
-
 /* ===================== DETAY / BAKIM ===================== */
 function detayAc(id){
   detayAcikId = id;
   $("detayModal").hidden = false;
   detayGoster(id);
 }
-
 function detayKapat(){
   $("detayModal").hidden = true;
   detayAcikId = null;
   renderAktif();
 }
-
 function detayGoster(id){
   const g = state.gruplar.find(x => x.id === id);
   if(!g){ detayKapat(); return; }
@@ -1451,7 +1372,6 @@ function detayGoster(id){
         <button class="kucukBtn" onclick="bakimSil('${b.id}')">Sil</button>
       </div>`).join("")
     : '<div class="soluk">Henüz bakım kaydı yok.</div>';
-
   $("detayIcerik").innerHTML = `
     <h2>${esc(g.tur)}</h2>
     <div class="soluk">${esc(g.lokasyon)} · ${esc(g.bolum)}</div>
@@ -1479,7 +1399,6 @@ function detayGoster(id){
       <button class="btn ikincil" onclick="detayKapat()">Kapat</button>
     </div>`;
 }
-
 function bakimEkle(){
   if(!yazmayaHazir()) return;
   const g = state.gruplar.find(x => x.id === detayAcikId);
@@ -1494,7 +1413,6 @@ function bakimEkle(){
   }]);
   FB.kayitYaz(g.id, { bakim });
 }
-
 function bakimSil(bid){
   if(!yazmayaHazir()) return;
   const g = state.gruplar.find(x => x.id === detayAcikId);
@@ -1502,7 +1420,6 @@ function bakimSil(bid){
   if(!confirm("Bu bakım kaydı silinsin mi?")) return;
   FB.kayitYaz(g.id, { bakim: (g.bakim || []).filter(b => b.id !== bid) });
 }
-
 function grupSil(id){
   if(!yazmayaHazir()) return;
   const g = state.gruplar.find(x => x.id === id);
@@ -1511,7 +1428,6 @@ function grupSil(id){
   FB.kayitSil(id);
   detayKapat();
 }
-
 /* ===================== EXCEL'DEN TOPLU AKTARMA ===================== */
 async function importYapistir(){
   if(!yazmayaHazir()) return;
@@ -1522,14 +1438,12 @@ async function importYapistir(){
   const harita = new Map();
   const atlanan = [];
   const mahaller = tumMahaller();
-
   satirlar.forEach((satir, idx) => {
     if(!satir.trim()) return;
     const ayrac = satir.includes("\t") ? "\t" : ";";
     const h = satir.split(ayrac).map(x => x.trim());
     if(kucuk(h[0]) === "mahal") return;
     const no = idx + 1;
-
     const mahal = mahaller.find(m => kucuk(m) === kucuk(h[0]));
     if(!mahal){
       atlanan.push(`Satır ${no}: mahal bulunamadı${h[0] ? ` ("${h[0]}")` : ""}`);
@@ -1546,7 +1460,6 @@ async function importYapistir(){
     }
     let ariza = parseInt(h[4] || "0", 10);
     if(isNaN(ariza) || ariza < 0) ariza = 0;
-
     const bolum = bolumBul(mahal, h[1] || "");
     const tur = turBul(h[2]);
     const kapasite = metin(h[5]), marka = metin(h[6]), model = metin(h[7]), notlar = metin(h[8]);
@@ -1560,7 +1473,6 @@ async function importYapistir(){
       harita.set(k, { mahal, bolum, tur, kapasite, marka, model, notlar, adet, ariza });
     }
   });
-
   const ops = [];
   let eklenen = 0, guncellenen = 0;
   harita.forEach(v => {
@@ -1585,7 +1497,6 @@ async function importYapistir(){
       eklenen++;
     }
   });
-
   try {
     await FB.topluIslem(ops);
   } catch(e){
@@ -1594,7 +1505,6 @@ async function importYapistir(){
     return;
   }
   genelKaydet();
-
   if(!atlanan.length) alan.value = "";
   if(!eklenen && !guncellenen && !atlanan.length){
     mesaj.className = "mesaj hata";
@@ -1605,7 +1515,6 @@ async function importYapistir(){
       (atlanan.length ? `<br><b>Atlanan satırlar:</b><br>${atlanan.map(esc).join("<br>")}` : "");
   }
 }
-
 /* ===================== YEDEK ===================== */
 function kayitVerisi(g){
   return {
@@ -1621,13 +1530,11 @@ function kayitVerisi(g){
     bakim: Array.isArray(g.bakim) ? g.bakim : []
   };
 }
-
 function normalizeYedek(d){
   let liste = [];
   if(Array.isArray(d)) liste = ekipmanlardanGrupla(d);
   else if(Array.isArray(d.gruplar)) liste = d.gruplar;
   else if(Array.isArray(d.ekipman)) liste = ekipmanlardanGrupla(d.ekipman);
-
   const gruplar = liste.map(g => {
     const adet = Math.max(0, parseInt(g.adet, 10) || 0);
     return {
@@ -1644,13 +1551,11 @@ function normalizeYedek(d){
       bakim: Array.isArray(g.bakim) ? g.bakim : []
     };
   }).filter(g => g.lokasyon && g.tur);
-
   const bolumler = (d.bolumler && typeof d.bolumler === "object" && !Array.isArray(d.bolumler))
     ? d.bolumler : clone(VARSAYILAN_BOLUMLER);
   const turler = (Array.isArray(d.turler) && d.turler.length) ? d.turler.slice() : clone(VARSAYILAN_TURLER);
   return { gruplar, bolumler, turler };
 }
-
 // Eski ekipmanlardanGrupla (yalnızca eski yedek dosyaları için)
 function ekipmanlardanGrupla(liste){
   const harita = new Map();
@@ -1673,13 +1578,12 @@ function ekipmanlardanGrupla(liste){
   });
   return [...harita.values()];
 }
-
 function yedekAl(){
   if(!yazmayaHazir()) return;
   const veri = {
     uygulama: "mekanik_takip",
     versiyon: 4,
-    gruplar: state.gruplar.map(kayitVerisi).map((g, i) => Object.assign({ id: state.gruplar[i].id }, g)),
+    gruplar: state.gruplar.map(g => Object.assign({ id: g.id }, kayitVerisi(g))),
     bolumler: state.bolumler,
     turler: state.turler,
     gorsel: { logo: gorsel.logo, arka: gorsel.arka }
@@ -1694,7 +1598,6 @@ function yedekAl(){
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
-
 function yedekYukle(input){
   const dosya = input.files && input.files[0];
   if(!dosya) return;
@@ -1719,7 +1622,6 @@ function yedekYukle(input){
       .filter(g => !yeniIdler.has(g.id))
       .map(g => ({ id: g.id, veri: null }));
     yeni.gruplar.forEach(g => ops.push({ id: g.id, veri: kayitVerisi(g), tam: true }));
-
     try {
       await FB.topluIslem(ops);
       await FB.belgeYaz(["ayarlar", "genel"], { bolumler: yeni.bolumler, turler: yeni.turler });
@@ -1735,7 +1637,6 @@ function yedekYukle(input){
   };
   okuyucu.readAsText(dosya, "UTF-8");
 }
-
 /* ===================== BAŞLAT ===================== */
 document.addEventListener("keydown", e => {
   if(e.key === "Escape"){
@@ -1744,23 +1645,19 @@ document.addEventListener("keydown", e => {
     menuKapat();
   }
 });
-
 // Firebase modülü yüklenince oturum dinlemeye başla
 window.addEventListener("fbhazir", () => {
   fbHazirMi = true;
   oturumIzle();
 });
-
 gorselCacheOku();
 gorselleriUygula();
 renderAktif();
-
 setTimeout(() => {
   $("logoAsama").hidden = true;
   $("yukleme").hidden = false;
   yuklemeBaslat();
 }, LOGO_SURE);
-
 // Firebase yüklenemezse (internet yok vb.) uyarı ver
 setTimeout(() => {
   if(!fbHazirMi){
@@ -1771,16 +1668,15 @@ setTimeout(() => {
   }
 }, 10000);
 </script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+  setPersistence, browserLocalPersistence, browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyBTka25rM3MCy096CQH4hjKGsNn7ZQgBZ0",
   authDomain: "mekanik-51738.firebaseapp.com",
@@ -1789,39 +1685,34 @@ const firebaseConfig = {
   messagingSenderId: "713872400174",
   appId: "1:713872400174:web:ed2d38e05814004d4064bf"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-
 const hata = e => {
   console.error(e);
   if(window.uyariGoster) window.uyariGoster("Veritabanı hatası: " + (e && e.code ? e.code : "bilinmeyen"));
 };
-
 window.FB = {
-  girisYap: (eposta, sifre) => signInWithEmailAndPassword(auth, eposta, sifre),
+  // hatirla: true ise giriş tarayıcıda kalıcı olur, false ise yalnızca bu oturum boyunca geçerli olur
+  girisYap: async (eposta, sifre, hatirla) => {
+    await setPersistence(auth, hatirla ? browserLocalPersistence : browserSessionPersistence);
+    return signInWithEmailAndPassword(auth, eposta, sifre);
+  },
   cikisYap: () => signOut(auth),
   authIzle: cb => onAuthStateChanged(auth, cb),
-
   koleksiyonIzle: (ad, cb) => onSnapshot(
     collection(db, ad),
     s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))),
     hata
   ),
-
   belgeIzle: (yol, cb) => onSnapshot(
     doc(db, ...yol),
     s => cb(s.exists() ? s.data() : null),
     hata
   ),
-
   belgeYaz: (yol, veri) => setDoc(doc(db, ...yol), veri).catch(hata),
-
   kayitYaz: (id, veri) => setDoc(doc(db, "gruplar", id), veri, { merge: true }).catch(hata),
-
   kayitSil: id => deleteDoc(doc(db, "gruplar", id)).catch(hata),
-
   // ops: [{ id, veri, tam }]  veri null ise silinir, tam true ise tamamen değiştirilir
   topluIslem: async ops => {
     for(let i = 0; i < ops.length; i += 400){
@@ -1841,7 +1732,6 @@ window.FB = {
     }
   }
 };
-
 window.dispatchEvent(new Event("fbhazir"));
 </script>
 </body>
