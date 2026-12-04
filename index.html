@@ -19,6 +19,7 @@
   --kirmizi:#dc2626;
   --sinir:#dbe3ec;
   --logo-opacity:0.14;
+  --seritKenar:220px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -222,9 +223,30 @@ body{
   gap:14px;
   padding:12px 18px;
   color:#fff;
-  background:linear-gradient(90deg,#15304f 0%,#1f3a5f 55%,#2b5282 100%);
-  box-shadow:0 2px 12px rgba(15,35,60,.28);
+  background:transparent;
 }
+/* Sol ve sağ mavi kenarlar; ortası şeffaf kalır */
+.topbar::before,
+.topbar::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:var(--seritKenar);
+  z-index:0;
+  pointer-events:none;
+}
+.topbar::before{
+  left:0;
+  background:linear-gradient(90deg,#15304f 0%,#1f3a5f 100%);
+  box-shadow:2px 0 12px rgba(15,35,60,.28);
+}
+.topbar::after{
+  right:0;
+  background:linear-gradient(90deg,#1f3a5f 0%,#2b5282 100%);
+  box-shadow:-2px 0 12px rgba(15,35,60,.28);
+}
+.topbar > *{position:relative;z-index:1}
 .menuBtn{
   width:42px;
   height:42px;
@@ -729,7 +751,6 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
   <div class="menuBolum">
     <h3>Excel'den Toplu Aktar</h3>
     <p>Excel'de satırları seçip kopyalayın ve aşağıya yapıştırın. Sütun sırası:
-
     <b>Mahal; Bölüm; Cihaz Türü; Adet; Arızalı Adet; Kapasite; Marka; Model; Notlar</b></p>
     <textarea id="yapistirAlan" placeholder="Satırları buraya yapıştırın"></textarea>
     <button class="btn" onclick="importYapistir()">Aktar</button>
