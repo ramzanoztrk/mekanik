@@ -608,7 +608,7 @@ body.salt-okuma .adetSatir{justify-content:center}
 }
 </style>
 </head>
-<body>
+<body class="salt-okuma">
 <div id="zeminArka" class="zeminArka"></div>
 <div id="zeminLogo" class="zeminLogo"></div>
 <!-- Açılış ekranı -->
@@ -682,7 +682,7 @@ body.salt-okuma .adetSatir{justify-content:center}
     <div id="topbarSag" class="topbarSag"></div>
   </header>
   <main>
-    <div id="okumaNot" class="okumaNot" hidden>Bu hesapla yalnızca görüntüleme yapabilirsiniz. Değişiklik için yöneticinize başvurun.</div>
+    <div id="okumaNot" class="okumaNot" hidden></div>
     <!-- 1. Seviye: Mahaller -->
     <section id="viewMahaller">
       <div class="sayfaBaslik"><h1>Mahaller</h1></div>
@@ -842,10 +842,6 @@ const YUKLEME_SURE = 3000;
 const GORSEL_CACHE = "mekanik_gorsel_cache";
 const EPOSTA_KEY = "mekanik_hatirla_eposta";
 const BELIRSIZ = "Bölüm belirtilmemiş";
-// Düzenleme yetkisi olan e-postalar (küçük harfle).
-// Firestore Rules'taki düzenleyen listesiyle aynı olmalı.
-// Buraya kendi e-postanızı yazmazsanız siz de yalnızca görüntüleme modunda olursunuz.
-const DUZENLEYENLER = ["ramzan@ornek.com"];
 const MAHALLER = [
   "Dolmabahçe Sarayı", "Topkapı Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı",
   "Yıldız Şale Köşkü", "Maslak Kasırları", "Beykoz Mecidiye Kasrı", "Küçüksu Kasrı",
@@ -897,6 +893,10 @@ let detayAcikId = null;
 let fbHazirMi = false;
 let authHazir = false;
 let kullaniciVar = false;
+let aktifEposta = "";
+let yetkiDurum = null;      // "duzenleyen" | "okuyucu" | null (yetki yok)
+let yetkiHazir = false;     // yetki belgesi okundu mu
+let yetkiDinleyici = null;
 let duzenlenebilir = false;
 let veriDurum = { gruplar: false, genel: false };
 let dinleyiciler = [];
@@ -930,6 +930,57 @@ function genelKaydet(){
 function turleriSenkron(){
   state.gruplar.forEach(g => turBul(g.tur));
 }
+/* ===================== YETKİ (Firebase'deki yetkiler belgesi) ===================== */
+function yetkiDinleriBaslat(eposta){
+  yetkiDinleriDurdur();
+  const k = String(eposta || "").trim().toLowerCase();
+  aktifEposta = eposta || "";
+  yetkiHazir = false;
+  yetkiDinleyici = FB.belgeIzle(["yetkiler", k], d => {
+    const rol = d && d.rol;
+    yetkiHazir = true;
+    yetkiDurum = (rol === "duzenleyen" || rol === "okuyucu") ? rol : null;
+    duzenlenebilir = yetkiDurum === "duzenleyen";
+    if(yetkiDurum){
+      if(!dinleyiciler.length) veriDinleriBaslat();
+    } else {
+      veriDinleriDurdur();
+      veriDurum = { gruplar: false, genel: false };
+      state = { gruplar: [], bolumler: {}, turler: [] };
+    }
+    yetkiGorunumuGuncelle();
+    renderAktif();
+    splashKontrol();
+  });
+  // Yetki belgesi 10 saniyede gelmezse ekranı yine aç
+  setTimeout(() => {
+    if(kullaniciVar && !yetkiHazir){
+      yetkiHazir = true;
+      yetkiGorunumuGuncelle();
+      splashKontrol();
+    }
+  }, 10000);
+}
+function yetkiDinleriDurdur(){
+  if(yetkiDinleyici){
+    try { yetkiDinleyici(); } catch(e){}
+    yetkiDinleyici = null;
+  }
+}
+// Rol durumuna göre düzenleme öğelerini ve uyarı yazısını ayarlar
+function yetkiGorunumuGuncelle(){
+  duzenlenebilir = yetkiDurum === "duzenleyen";
+  document.body.classList.toggle("salt-okuma", !duzenlenebilir);
+  let not = "";
+  if(kullaniciVar && yetkiHazir){
+    if(!yetkiDurum) not = "Bu hesap için yetki tanımlanmamış. Yöneticiye başvurun.";
+    else if(!duzenlenebilir) not = "Bu hesapla yalnızca görüntüleme yapabilirsiniz. Değişiklik için yöneticinize başvurun.";
+  }
+  $("okumaNot").textContent = not;
+  $("okumaNot").hidden = !not;
+  const etiket = yetkiDurum === "duzenleyen" ? " (Düzenleyen)" : yetkiDurum === "okuyucu" ? " (Okuyucu)" : "";
+  $("hesapEposta").textContent = kullaniciVar ? "Giriş yapan: " + aktifEposta + etiket : "";
+}
 /* ===================== VERİ DİNLEME (BULUT) ===================== */
 function veriDinleriBaslat(){
   veriDinleriDurdur();
@@ -944,11 +995,13 @@ function veriDinleriBaslat(){
   }));
   dinleyiciler.push(FB.belgeIzle(["ayarlar", "genel"], d => {
     if(!d){
-      // İlk kurulum: varsayılan bölüm ve tür listesini yaz
-      FB.belgeYaz(["ayarlar", "genel"], {
-        bolumler: clone(VARSAYILAN_BOLUMLER),
-        turler: clone(VARSAYILAN_TURLER)
-      });
+      // İlk kurulum: varsayılan bölüm ve tür listesini yalnızca düzenleyen yazabilir
+      if(duzenlenebilir){
+        FB.belgeYaz(["ayarlar", "genel"], {
+          bolumler: clone(VARSAYILAN_BOLUMLER),
+          turler: clone(VARSAYILAN_TURLER)
+        });
+      }
       return;
     }
     state.bolumler = (d.bolumler && typeof d.bolumler === "object") ? d.bolumler : {};
@@ -979,25 +1032,25 @@ function oturumIzle(){
     authHazir = true;
     if(user){
       kullaniciVar = true;
-      duzenlenebilir = DUZENLEYENLER.includes((user.email || "").toLowerCase());
-      document.body.classList.toggle("salt-okuma", !duzenlenebilir);
-      $("okumaNot").hidden = duzenlenebilir;
-      $("hesapEposta").textContent = "Giriş yapan: " + (user.email || "");
       $("topbarSag").textContent = user.email || "";
       girisGizle();
-      veriDinleriBaslat();
+      yetkiDurum = null;
+      yetkiDinleriBaslat(user.email || "");
     } else {
       kullaniciVar = false;
-      duzenlenebilir = false;
-      document.body.classList.remove("salt-okuma");
-      $("okumaNot").hidden = true;
+      yetkiDinleriDurdur();
       veriDinleriDurdur();
+      yetkiDurum = null;
+      yetkiHazir = false;
+      duzenlenebilir = false;
+      aktifEposta = "";
       veriDurum = { gruplar: false, genel: false };
       state = { gruplar: [], bolumler: {}, turler: [] };
       $("topbarSag").textContent = "";
       girisGoster();
-      renderAktif();
     }
+    yetkiGorunumuGuncelle();
+    renderAktif();
     splashKontrol();
   });
 }
@@ -1227,10 +1280,13 @@ function yuklemeBaslat(){
     }
   }, 40);
 }
-// Açılış ekranı; süre dolmuş, oturum bilgisi gelmiş ve (giriş varsa) veriler hazırsa kapanır
+// Açılış ekranı; süre dolmuş, oturum ve yetki bilgisi gelmiş, (yetki varsa) veriler hazırsa kapanır
 function splashKontrol(){
   if(splashKapandi || !yuklemeBitti || !authHazir) return;
-  if(kullaniciVar && !(veriDurum.gruplar && veriDurum.genel)) return;
+  if(kullaniciVar){
+    if(!yetkiHazir) return;
+    if(yetkiDurum && !(veriDurum.gruplar && veriDurum.genel)) return;
+  }
   splashKapandi = true;
   $("splash").classList.add("kapan");
   setTimeout(() => { $("splash").hidden = true; }, 650);
@@ -1824,6 +1880,7 @@ siteAdresiYaz();
 girisFormHazirla();
 gorselCacheOku();
 gorselleriUygula();
+yetkiGorunumuGuncelle();
 renderAktif();
 setTimeout(() => {
   $("logoAsama").hidden = true;
