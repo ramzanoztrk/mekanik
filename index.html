@@ -268,6 +268,15 @@ body{
 .markaAlt{font-size:13px;opacity:.8}
 .topbarSag{margin-left:auto;font-size:13px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:45%}
 main{width:100%;max-width:1100px;margin:0 auto;padding:22px 16px 30px;flex:1}
+.okumaNot{
+  margin:0 0 14px;
+  padding:10px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.94);
+  color:var(--primary);
+  font-size:14px;
+  box-shadow:0 2px 6px rgba(15,35,60,.1);
+}
 .sayfaBaslik{
   display:flex;
   align-items:center;
@@ -441,6 +450,9 @@ input:focus,select:focus,textarea:focus{
 }
 .sayac{font-size:14px;color:#fff;margin-bottom:12px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
 footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-shadow:0 1px 6px rgba(15,35,60,.45)}
+/* Yalnızca görüntüleme modunda düzenleme öğelerini gizle */
+body.salt-okuma .yazar{display:none !important}
+body.salt-okuma .adetSatir{justify-content:center}
 /* ===== Pencereler ===== */
 .modal{
   position:fixed;
@@ -561,6 +573,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
 .gorselBilgi span{font-size:12px;color:var(--soluk)}
 .gorselBtnler{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .gorselBtnler .btn,.gorselBtnler .btnTehlike{padding:6px 10px;font-size:13px;margin-top:0}
+.siteAdres{margin-top:4px}
 .mesaj{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5}
 .mesaj.hata{background:#fef2f2;color:#991b1b}
 .mesaj.ok{background:#f0fdf4;color:#166534}
@@ -669,6 +682,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <div id="topbarSag" class="topbarSag"></div>
   </header>
   <main>
+    <div id="okumaNot" class="okumaNot" hidden>Bu hesapla yalnızca görüntüleme yapabilirsiniz. Değişiklik için yöneticinize başvurun.</div>
     <!-- 1. Seviye: Mahaller -->
     <section id="viewMahaller">
       <div class="sayfaBaslik"><h1>Mahaller</h1></div>
@@ -681,7 +695,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       <button class="geriBtn" onclick="mahallereDon()">← Mahallere dön</button>
       <div class="sayfaBaslik">
         <h1 id="mahalBaslik"></h1>
-        <div class="aksiyonlar"><button class="btn" onclick="bolumEkle()">+ Bölüm Ekle</button></div>
+        <div class="aksiyonlar yazar"><button class="btn" onclick="bolumEkle()">+ Bölüm Ekle</button></div>
       </div>
       <div id="bolumGrid" class="grid"></div>
     </section>
@@ -690,7 +704,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
       <button class="geriBtn" onclick="bolumGeri()">← Bölümlere dön</button>
       <div class="sayfaBaslik">
         <h1 id="bolumBaslik"></h1>
-        <div class="aksiyonlar">
+        <div class="aksiyonlar yazar">
           <button class="btn" onclick="cihazFormAc()">+ Cihaz Ekle</button>
           <button class="btnTehlike" onclick="bolumSil()">Bölümü Sil</button>
         </div>
@@ -720,7 +734,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <div id="menuAdres" class="siteAdres"></div>
     <button class="btn ikincil" onclick="adresKopyala()">Adresi Kopyala</button>
   </div>
-  <div class="menuBolum">
+  <div class="menuBolum yazar">
     <h3>Logo ve Arka Plan</h3>
     <p>Seçtiğiniz resimler bulutta saklanır ve tüm kullanıcılarda görünür.</p>
     <div class="gorselSatir">
@@ -748,7 +762,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     </div>
     <input type="file" id="arkaDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'arka')">
   </div>
-  <div class="menuBolum">
+  <div class="menuBolum yazar">
     <h3>Excel'den Toplu Aktar</h3>
     <p>Excel'de satırları seçip kopyalayın ve aşağıya yapıştırın. Sütun sırası:
     <b>Mahal; Bölüm; Cihaz Türü; Adet; Arızalı Adet; Kapasite; Marka; Model; Notlar</b></p>
@@ -756,7 +770,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <button class="btn" onclick="importYapistir()">Aktar</button>
     <div id="yapistirMesaj"></div>
   </div>
-  <div class="menuBolum">
+  <div class="menuBolum yazar">
     <h3>Cihaz Türleri</h3>
     <div class="satirForm">
       <input id="yeniTur" placeholder="Yeni tür adı">
@@ -765,7 +779,7 @@ footer{text-align:center;font-size:13px;color:#fff;padding:14px 16px 22px;text-s
     <div id="turListe"></div>
     <button class="btn ikincil" onclick="varsayilanTurleriYukle()">Varsayılan listeyi geri yükle</button>
   </div>
-  <div class="menuBolum">
+  <div class="menuBolum yazar">
     <h3>Yedek</h3>
     <p>Yedek Al, tüm kayıtların bilgisayarınıza dosya olarak kaydedilmesini sağlar. Yedek Yükle, buluttaki tüm kayıtları bu dosyadaki kayıtlarla değiştirir.</p>
     <button class="btn" onclick="yedekAl()">Yedek Al</button>
@@ -828,6 +842,10 @@ const YUKLEME_SURE = 3000;
 const GORSEL_CACHE = "mekanik_gorsel_cache";
 const EPOSTA_KEY = "mekanik_hatirla_eposta";
 const BELIRSIZ = "Bölüm belirtilmemiş";
+// Düzenleme yetkisi olan e-postalar (küçük harfle).
+// Firestore Rules'taki düzenleyen listesiyle aynı olmalı.
+// Buraya kendi e-postanızı yazmazsanız siz de yalnızca görüntüleme modunda olursunuz.
+const DUZENLEYENLER = ["ramzan@ornek.com"];
 const MAHALLER = [
   "Dolmabahçe Sarayı", "Topkapı Sarayı", "Yıldız Sarayı", "Beylerbeyi Sarayı",
   "Yıldız Şale Köşkü", "Maslak Kasırları", "Beykoz Mecidiye Kasrı", "Küçüksu Kasrı",
@@ -879,6 +897,7 @@ let detayAcikId = null;
 let fbHazirMi = false;
 let authHazir = false;
 let kullaniciVar = false;
+let duzenlenebilir = false;
 let veriDurum = { gruplar: false, genel: false };
 let dinleyiciler = [];
 let yuklemeBitti = false;
@@ -893,6 +912,10 @@ function uyariGoster(mesaj){
 }
 function yazmayaHazir(){
   if(!kullaniciVar){ uyariGoster("Önce giriş yapın."); return false; }
+  if(!duzenlenebilir){
+    uyariGoster("Bu hesapla yalnızca görüntüleme yapabilirsiniz.");
+    return false;
+  }
   if(!veriDurum.gruplar || !veriDurum.genel){
     uyariGoster("Veriler henüz yükleniyor, birkaç saniye sonra tekrar deneyin.");
     return false;
@@ -956,12 +979,18 @@ function oturumIzle(){
     authHazir = true;
     if(user){
       kullaniciVar = true;
+      duzenlenebilir = DUZENLEYENLER.includes((user.email || "").toLowerCase());
+      document.body.classList.toggle("salt-okuma", !duzenlenebilir);
+      $("okumaNot").hidden = duzenlenebilir;
       $("hesapEposta").textContent = "Giriş yapan: " + (user.email || "");
       $("topbarSag").textContent = user.email || "";
       girisGizle();
       veriDinleriBaslat();
     } else {
       kullaniciVar = false;
+      duzenlenebilir = false;
+      document.body.classList.remove("salt-okuma");
+      $("okumaNot").hidden = true;
       veriDinleriDurdur();
       veriDurum = { gruplar: false, genel: false };
       state = { gruplar: [], bolumler: {}, turler: [] };
@@ -1355,7 +1384,7 @@ function bolumleriListele(){
           <div class="kartAlt">${gr.length} cihaz türü · ${toplamAdet(gr)} adet</div>
         </button>`;
       }).join("")
-    : bosMesaj("Bu mahalde henüz bölüm yok. '+ Bölüm Ekle' ile ekleyebilirsiniz.");
+    : bosMesaj("Bu mahalde henüz bölüm yok.");
 }
 function bolumAc(b){
   aktifBolum = b;
@@ -1401,7 +1430,7 @@ function ekipmanlariListele(){
   $("sayac").textContent = `${tum.length} cihaz türü · ${toplamAdet(tum)} adet · ${toplamAriza(tum)} arızalı`;
   $("ekGrid").innerHTML = liste.length
     ? liste.map(grupKart).join("")
-    : bosMesaj(tum.length ? "Aramanıza uyan cihaz yok." : "Bu bölümde henüz cihaz yok. '+ Cihaz Ekle' ile ekleyebilirsiniz.");
+    : bosMesaj(tum.length ? "Aramanıza uyan cihaz yok." : "Bu bölümde henüz cihaz yok.");
 }
 function grupKart(g){
   const detay = [g.kapasite, g.marka, g.model].filter(Boolean).map(esc).join(" · ");
@@ -1412,9 +1441,9 @@ function grupKart(g){
     </div>
     <div class="cihazDetay">${detay || "<span>Detay girilmemiş</span>"}</div>
     <div class="adetSatir">
-      <button class="adetBtn" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,-1)">−</button>
+      <button class="adetBtn yazar" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,-1)">−</button>
       <div class="adetSayi"><b>${g.adet}</b><small>adet</small></div>
-      <button class="adetBtn" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,1)">+</button>
+      <button class="adetBtn yazar" data-id="${g.id}" onclick="event.stopPropagation();adetDegistir(this.dataset.id,1)">+</button>
     </div>
   </div>`;
 }
@@ -1510,7 +1539,7 @@ function detayGoster(id){
   const bakimHtml = bakim.length
     ? bakim.map(b => `<div class="bakimSatir">
         <div><b>${esc(tarihGoster(b.tarih))}</b> · ${esc(b.aciklama)}${b.yapan ? ` <span class="soluk">(${esc(b.yapan)})</span>` : ""}</div>
-        <button class="kucukBtn" onclick="bakimSil('${b.id}')">Sil</button>
+        <button class="kucukBtn yazar" onclick="bakimSil('${b.id}')">Sil</button>
       </div>`).join("")
     : '<div class="soluk">Henüz bakım kaydı yok.</div>';
   $("detayIcerik").innerHTML = `
@@ -1524,13 +1553,13 @@ function detayGoster(id){
       <div><span>Model</span><b>${esc(g.model) || "-"}</b></div>
       <div><span>Notlar</span><b>${esc(g.notlar) || "-"}</b></div>
     </div>
-    <div class="aksiyonlar">
+    <div class="aksiyonlar yazar">
       <button class="btn ikincil" onclick="cihazFormAc('${g.id}')">Düzenle</button>
       <button class="btnTehlike" onclick="grupSil('${g.id}')">Kaydı Sil</button>
     </div>
     <h3>Bakım Kayıtları</h3>
     <div class="bakimListe">${bakimHtml}</div>
-    <div class="bakimForm">
+    <div class="bakimForm yazar">
       <input type="date" id="bTarih" value="${bugun()}">
       <input id="bYapan" placeholder="Yapan kişi (isteğe bağlı)">
       <input id="bAciklama" placeholder="Yapılan işlem">
@@ -1697,7 +1726,7 @@ function normalizeYedek(d){
   const turler = (Array.isArray(d.turler) && d.turler.length) ? d.turler.slice() : clone(VARSAYILAN_TURLER);
   return { gruplar, bolumler, turler };
 }
-// Eski ekipmanlardanGrupla (yalnızca eski yedek dosyaları için)
+// Eski ekipman listesi biçimindeki yedek dosyaları için
 function ekipmanlardanGrupla(liste){
   const harita = new Map();
   (liste || []).forEach(e => {
