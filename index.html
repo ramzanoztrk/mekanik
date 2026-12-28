@@ -30,8 +30,9 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{background:var(--zemin);-webkit-text-size-adjust:100%}
-body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--yazi);background:var(--zemin)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--yazi)}
+html{background:var(--zemin)}
 h1,h2,h3,p{margin:0}
 h1{font-size:26px;line-height:1.2;text-wrap:balance}
 h2{font-size:20px;line-height:1.25}
@@ -72,8 +73,9 @@ label{font-size:14px;font-weight:600}
 .cizgiYukle{width:180px;height:3px;background:rgba(255,255,255,.2);overflow:hidden;border-radius:3px}
 .cizgiYukle::after{content:"";display:block;width:40%;height:100%;background:#fff;animation:kay 1.1s ease-in-out infinite alternate}
 @keyframes kay{to{transform:translateX(150%)}}
-#giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--lacivert) center/cover}
-.girisKutu{width:100%;max-width:400px;background:var(--yuzey);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+#giris{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+body:not(.arkaVar) #giris{background:var(--lacivert)}
+.girisKutu{box-shadow:0 8px 30px rgba(15,36,57,.25);width:100%;max-width:400px;background:var(--yuzey);border-radius:12px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
 .girisKutu img{width:84px;height:84px;object-fit:contain}
 .girisKutu h1{font-size:22px}
 .hatirla{display:flex;align-items:center;gap:10px;font-weight:400;font-size:16px;min-height:32px}
@@ -98,8 +100,11 @@ main{max-width:1120px;margin:auto;padding:24px 16px 56px}
 .yol button{background:none;border:0;color:var(--mavi);padding:10px 0;text-decoration:underline;text-underline-offset:3px}
 .sayfaUst{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .sayfaUst p{color:var(--soluk);margin-top:4px}
-.kapak{margin:0 0 20px;padding:56px 20px 18px;border-radius:12px;color:#fff;background:var(--lacivert) center/cover}
-.kapak p{color:#fff}
+/* Tüm sayfayı kaplayan arka plan resmi; yazılar resmin üstünde okunsun diye açık zemin alır */
+#zeminArka{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat}
+.arkaVar .sayfaUst,.arkaVar .ilerleme{background:var(--yuzey);border-radius:12px;padding:14px 16px}
+.arkaVar .yol{width:fit-content;margin:0 0 10px;padding:0 14px;background:var(--yuzey);border-radius:var(--kose)}
+.arkaVar .grupBaslik{width:fit-content;padding:4px 12px;background:var(--yuzey);border-radius:var(--kose)}
 
 /* Özet */
 .ozet{display:grid;grid-template-columns:repeat(4,1fr);background:var(--yuzey);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;margin-bottom:20px}
@@ -139,6 +144,7 @@ main{max-width:1120px;margin:auto;padding:24px 16px 56px}
 .bos{padding:32px 16px;text-align:center;color:var(--soluk);background:var(--yuzey);border:1px dashed #b9c5d0;border-radius:var(--kose);grid-column:1/-1}
 .suzgec{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
 .ilerleme{margin-bottom:16px}
+.ilerleme:empty{display:none}
 .ilerleme div{height:8px;border-radius:4px;background:#d9e0e7;overflow:hidden;margin-top:6px}
 .ilerleme i{display:block;height:100%;background:var(--yesil)}
 
@@ -197,7 +203,7 @@ body.salt-okuma .yazar{display:none !important}
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
 @media print{
   body,html{background:#fff}
-  .topbar,.yol,.suzgec,.sayfaUst .sira,.arama,#toast,.not{display:none !important}
+  #zeminArka,.topbar,.yol,.suzgec,.sayfaUst .sira,.arama,#toast,.not{display:none !important}
   main{padding:0;max-width:none}
   .liste{border-radius:0}
   .satir{padding:6px 8px;break-inside:avoid}
@@ -206,6 +212,7 @@ body.salt-okuma .yazar{display:none !important}
 </style>
 </head>
 <body class="salt-okuma">
+<div id="zeminArka"></div>
 <div id="yukleniyor" role="status">
   <img class="logo" alt="" hidden>
   <div class="marka">MİLLİ SARAYLAR</div>
@@ -250,7 +257,7 @@ body.salt-okuma .yazar{display:none !important}
 
     <!-- Ana sayfa: mahaller -->
     <section id="viewMahaller">
-      <div id="kapak" class="sayfaUst">
+      <div class="sayfaUst">
         <div><h1>Mahaller</h1><p id="mahalOzet"></p></div>
         <div class="sira yazar"><button class="btn ikincil" onclick="mahalEkle()">Mahal Ekle</button></div>
       </div>
@@ -346,7 +353,7 @@ body.salt-okuma .yazar{display:none !important}
     <div><button class="btn ikincil" onclick="varsayilanTurleriYukle()">Hazır Türleri Ekle</button></div>
   </div>
   <div class="menuBolum yazar">
-    <h3>Logo ve Kapak Resmi</h3>
+    <h3>Logo ve Arka Plan</h3>
     <p>Seçtiğiniz resimler tüm kullanıcılarda görünür.</p>
     <div class="gorselSatir">
       <img id="logoOnizleme" alt="" hidden>
@@ -358,8 +365,8 @@ body.salt-okuma .yazar{display:none !important}
     <div class="gorselSatir">
       <img id="arkaOnizleme" alt="" hidden>
       <div class="sira">
-        <button class="btn ikincil" onclick="$('arkaDosya').click()">Kapak Resmi Seç</button>
-        <button id="arkaKaldirBtn" class="btn tehlike" onclick="gorselKaldir('arka')" hidden>Resmi Kaldır</button>
+        <button class="btn ikincil" onclick="$('arkaDosya').click()">Arka Plan Seç</button>
+        <button id="arkaKaldirBtn" class="btn tehlike" onclick="gorselKaldir('arka')" hidden>Arka Planı Kaldır</button>
       </div>
     </div>
     <input type="file" id="logoDosya" class="gizli" accept="image/*" onchange="gorselSecildi(this,'logo')">
@@ -811,7 +818,7 @@ async function adresKopyala(){
   } catch(e){ uyariGoster("Kopyalanamadı. Adresi tarayıcının adres çubuğundan kopyalayın."); }
 }
 
-/* ===================== GÖRSELLER (LOGO / KAPAK) ===================== */
+/* ===================== GÖRSELLER (LOGO / ARKA PLAN) ===================== */
 function gorselCacheOku(){
   try {
     const d = JSON.parse(localStorage.getItem(GORSEL_CACHE) || "null") || {};
@@ -831,10 +838,8 @@ function gorselleriUygula(){
   resimAyarla($("arkaOnizleme"), gorsel.arka);
   $("logoKaldirBtn").hidden = !gorsel.logo;
   $("arkaKaldirBtn").hidden = !gorsel.arka;
-  const arka = gorsel.arka ? `linear-gradient(rgba(15,36,57,.35),rgba(15,36,57,.78)),url("${gorsel.arka}")` : "";
-  $("giris").style.backgroundImage = arka;
-  $("kapak").style.backgroundImage = arka;
-  $("kapak").classList.toggle("kapak", !!arka);
+  $("zeminArka").style.backgroundImage = gorsel.arka ? `url("${gorsel.arka}")` : "";
+  document.body.classList.toggle("arkaVar", !!gorsel.arka);
 }
 function resimKucult(dosya, maxBoyut, tip, kalite, cb){
   const okuyucu = new FileReader();
@@ -877,7 +882,7 @@ function gorselSecildi(input, tur){
 }
 async function gorselKaldir(tur){
   if(!yazmayaHazir()) return;
-  if(await sor({ baslik: tur === "logo" ? "Logo kaldırılsın mı?" : "Kapak resmi kaldırılsın mı?", metin: "Tüm kullanıcılarda kaldırılır.", evet: "Kaldır", tehlike: true }))
+  if(await sor({ baslik: tur === "logo" ? "Logo kaldırılsın mı?" : "Arka plan kaldırılsın mı?", metin: "Tüm kullanıcılarda kaldırılır.", evet: "Kaldır", tehlike: true }))
     FB.belgeYaz(["ayarlar", tur], { data: "" });
 }
 
@@ -976,9 +981,9 @@ function renderAktif(){
   ({ mahaller: mahalleriListele, mahal: bolumleriListele, bolum: ekipmanlariListele, liste: listeyiGoster })[gorunum]();
   turListeRender();
 }
-function rozetler(gr){
-  const ar = toplamAriza(gr), ek = gr.filter(SUZGECLER.eksik.f).length;
-  return `<span class="rozetler">${ar ? `<span class="rozet k">${ar} arızalı</span>` : ""}${ek ? `<span class="rozet s">${ek} kayıtta marka/model eksik</span>` : ""}</span>`;
+function arizaRozeti(gr){
+  const ar = toplamAriza(gr);
+  return ar ? `<span class="rozetler"><span class="rozet k">${ar} arızalı</span></span>` : "";
 }
 function satirHtml(g){
   const eksik = eksikler(g), bd = bakimDurumu(g);
@@ -1023,7 +1028,7 @@ function mahalleriListele(){
     return `<button class="kart" data-m="${esc(m)}" onclick="mahalAc(this.dataset.m)">
       <b>${esc(m)}</b>
       <span class="alt">${b || gr.length ? `${b} bölüm, ${toplamAdet(gr)} cihaz` : "Henüz kayıt yok"}</span>
-      ${rozetler(gr)}
+      ${arizaRozeti(gr)}
     </button>`;
   }).join("");
   const bulunan = q ? sirali(state.gruplar.filter(g => araUyar(g, q))) : [];
@@ -1042,7 +1047,7 @@ function bolumleriListele(){
         return `<button class="kart" data-b="${esc(b)}" onclick="bolumAc(aktifMahal, this.dataset.b)">
           <b>${esc(b)}</b>
           <span class="alt">${gr.length ? `${gr.length} kayıt, ${toplamAdet(gr)} cihaz` : "Henüz cihaz yok"}</span>
-          ${rozetler(gr)}
+          ${arizaRozeti(gr)}
         </button>`;
       }).join("")
     : bosMesaj("Bu mahalde henüz bölüm yok.");
@@ -1331,7 +1336,7 @@ function satirlariCoz(yazi){
     if(!mahal) return atla(`mahal bulunamadı ("${h[0]}")`);
     if(!h[2]) return atla("cihaz türü boş");
     if(!/^\d+$/.test(h[3] || "")) return atla(`adet geçersiz ("${h[3] || ""}")`);
-    const bolumAd = h[1] || BELIRSIZ;
+    const bolumAd = h[1] && h[1] !== "-" ? h[1] : BELIRSIZ;
     let bolum = bolumlerOf(mahal).concat(yeniBolumler[mahal] || []).find(b => ayni(b, bolumAd));
     if(!bolum){
       bolum = adDuzelt(bolumAd);
@@ -1385,7 +1390,9 @@ async function importYapistir(){
   if(!s.ops.length){ mesaj("Aktarılacak satır bulunamadı." + atlananHtml, "hata"); return; }
   if(!await sor({
     baslik: "Satırlar aktarılsın mı?",
-    metin: `${s.eklenen} yeni kayıt eklenecek.\n${s.guncellenen} mevcut kayıt güncellenecek.` + (s.atlanan.length ? `\n${s.atlanan.length} satır hatalı olduğu için atlanacak.` : ""),
+    metin: `${s.eklenen} yeni kayıt eklenecek.\n${s.guncellenen} mevcut kayıt güncellenecek.` + (s.atlanan.length ? `\n${s.atlanan.length} satır hatalı olduğu için atlanacak.` : "") +
+      (Object.keys(s.yeniBolumler).length ? `\nYeni bölümler: ${Object.values(s.yeniBolumler).flat().join(", ")}` : "") +
+      (s.yeniTurler.length ? `\nYeni cihaz türleri: ${s.yeniTurler.join(", ")}` : ""),
     evet: "Aktar"
   })) return;
   $("aktarBtn").disabled = true;
